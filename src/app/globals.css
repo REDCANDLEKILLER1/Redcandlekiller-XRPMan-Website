@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Anchored headings clear the sticky header. */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-xr-ink font-sans text-xr-text antialiased;
+  }
+
+  /* Accessible, high-visibility focus for keyboard users. */
+  :focus-visible {
+    outline: 2px solid theme("colors.xr.green");
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgba(0, 255, 0, 0.25);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-card border border-xr-line bg-xr-panel shadow-panel;
+  }
+
+  .panel-raised {
+    @apply rounded-card border border-xr-graphite bg-xr-raised;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-xr-green/60 bg-xr-green px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-xr-greenDim hover:shadow-glow-sm focus-visible:outline-offset-4;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-xr-steel bg-transparent px-5 py-2.5 text-sm font-semibold text-xr-text transition hover:border-xr-green/50 hover:text-xr-green;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-xr-mist transition hover:bg-xr-raised hover:text-xr-text;
+  }
+
+  .hud-label {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-xr-dim;
+  }
+
+  .hud-corners {
+    position: relative;
+  }
+  .hud-corners::before,
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: rgba(0, 255, 0, 0.35);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .hud-corners::before {
+    top: 8px;
+    left: 8px;
+    border-width: 1px 0 0 1px;
+  }
+  .hud-corners::after {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 1px 1px 0;
+  }
+
+  /* Long identifiers (issuer, currency hex) wrap anywhere on mobile. */
+  .identifier {
+    @apply break-all font-mono;
+  }
+}
+
+/* Print foundation for the whitepaper. */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  .print-block {
+    break-inside: avoid;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+}
