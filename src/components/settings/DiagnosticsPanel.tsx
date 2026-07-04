@@ -12,6 +12,7 @@ import {
   formatReport,
   type DiagnosticsFilters,
 } from "@/lib/errors/filters";
+import { resetErrorDedupe } from "@/lib/errors/report";
 import { clearRecords, listRecords } from "@/lib/errors/store";
 import type { AppErrorRecord, ErrorSeverity } from "@/lib/errors/types";
 
@@ -102,6 +103,10 @@ export function DiagnosticsPanel() {
       return;
     }
     await clearRecords();
+    // Also drop in-memory dedupe state so an identical error occurring
+    // right after a clear starts a fresh record instead of aggregating
+    // onto the now-deleted one.
+    resetErrorDedupe();
     setConfirmingClear(false);
     setSelectedId(null);
     reload();

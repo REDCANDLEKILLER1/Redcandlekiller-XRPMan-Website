@@ -51,6 +51,16 @@ export class DedupeTracker {
     return null;
   }
 
+  /**
+   * Drop a single key so the next occurrence is treated as brand new.
+   * Used when the persisted record a key points at has disappeared
+   * (e.g. the user cleared the diagnostics log) — otherwise the stale
+   * reference would swallow the next matching error.
+   */
+  forget(key: string): void {
+    this.recent.delete(key);
+  }
+
   reset(): void {
     this.recent.clear();
   }

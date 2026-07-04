@@ -1,4 +1,4 @@
-export { reportAppError } from "./report";
+export { reportAppError, resetErrorDedupe } from "./report";
 export { installGlobalErrorCapture } from "./capture";
 export { ErrorCodes } from "./codes";
 export type {

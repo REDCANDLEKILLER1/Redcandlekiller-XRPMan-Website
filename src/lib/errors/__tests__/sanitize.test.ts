@@ -127,4 +127,37 @@ describe("describeError", () => {
     expect(describeError(null).message).toBe("Unknown error");
     expect(describeError({ reason: "x" }).message).toContain("reason");
   });
+
+  // Security regression: a thrown/rejected plain object must not leak
+  // secrets held in its keys. This path is reachable via the global
+  // unhandledrejection handler (event.reason).
+  it("redacts top-level sensitive keys in plain objects", () => {
+    const out = describeError({
+      apiKey: "super-secret-value",
+      reason: "failed",
+    }).message;
+    expect(out).not.toContain("super-secret-value");
+    expect(out).toContain(REDACTED);
+    // Non-sensitive context is preserved.
+    expect(out).toContain("failed");
+  });
+
+  it("redacts sensitive keys nested inside plain objects", () => {
+    const out = describeError({
+      nested: { authorization: "Bearer private-value" },
+    }).message;
+    expect(out).not.toContain("private-value");
+  });
+
+  it("redacts XRPL seeds carried on a plain object", () => {
+    const out = describeError({
+      seed: "sEdTM1uX8pu2do5XvTnutH6HsouMaM2",
+    }).message;
+    expect(out).not.toContain("sEdTM1uX8pu2do5XvTnutH6HsouMaM2");
+  });
+
+  it("keeps harmless plain objects useful", () => {
+    const out = describeError({ reason: "network timeout" }).message;
+    expect(out).toContain("network timeout");
+  });
 });

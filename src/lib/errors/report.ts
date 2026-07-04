@@ -44,8 +44,16 @@ export async function reportAppError(
   const existingId = tracker.check(key, id, now.getTime());
   if (existingId) {
     const updated = await bumpRecord(existingId, nowIso);
-    emit("recordsChanged", undefined);
-    return updated;
+    if (updated) {
+      emit("recordsChanged", undefined);
+      return updated;
+    }
+    // The persisted record this key pointed at is gone — most commonly
+    // because the user cleared the diagnostics log inside the dedupe
+    // window. Forget the stale reference and fall through to create a
+    // fresh record + clickable toast so the error is never swallowed.
+    tracker.forget(key);
+    tracker.check(key, id, now.getTime());
   }
 
   const described = describeError(input.error);
@@ -85,7 +93,11 @@ export async function reportAppError(
   return record;
 }
 
-/** Test-only escape hatch so unit tests can reset dedup state. */
-export function __resetDedupeForTests(): void {
+/**
+ * Clear the in-memory dedupe state. Called after the diagnostics log is
+ * cleared so a subsequent identical error starts a fresh record, and by
+ * unit tests to isolate cases.
+ */
+export function resetErrorDedupe(): void {
   tracker.reset();
 }

@@ -102,7 +102,14 @@ export function describeError(error: unknown): {
   if (typeof error === "string") return { message: sanitizeString(error) };
   if (error == null) return { message: "Unknown error" };
   try {
-    return { message: sanitizeString(JSON.stringify(error)).slice(0, 500) };
+    // A thrown/rejected plain object can carry secrets in its KEYS
+    // (apiKey, authorization, seed, …). Run the structured key-based
+    // sanitizer FIRST so those are redacted before serialization —
+    // stringifying raw and relying only on value-pattern matching would
+    // leak `{"apiKey":"…"}`-shaped values. sanitizeString then catches
+    // any secret-shaped values that survive in the serialized form.
+    const safe = sanitizeValue(error);
+    return { message: sanitizeString(JSON.stringify(safe)).slice(0, 500) };
   } catch {
     return { message: "Unserializable error value" };
   }
