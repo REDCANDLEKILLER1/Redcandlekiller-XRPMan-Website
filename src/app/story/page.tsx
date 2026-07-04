@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { MediaSlot } from "@/components/media/MediaSlot";
+import { Timeline } from "@/components/story/Timeline";
+import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
-import { storyBeats, storyIntro } from "@/content/history";
+import { storyIntro, storyTimeline, storyValues } from "@/content/history";
 
 export const metadata: Metadata = {
   title: "Story",
@@ -12,25 +13,32 @@ export const metadata: Metadata = {
 export default function StoryPage() {
   return (
     <>
-      <Section eyebrow="Story" title={storyIntro.title} lead={storyIntro.body} />
-      {storyBeats.map((beat, i) => (
-        <Section
-          key={beat.id}
-          id={beat.id}
-          eyebrow={`Chapter ${String(i + 1).padStart(2, "0")}`}
-          title={beat.title}
-          className="border-t border-xr-line"
-        >
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-            <p className={`max-w-xl text-base leading-relaxed text-xr-mist ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-              {beat.body}
-            </p>
-            {beat.imageId && (
-              <MediaSlot id={beat.imageId} className={i % 2 === 1 ? "lg:order-1" : ""} />
-            )}
-          </div>
-        </Section>
-      ))}
+      <Section eyebrow={storyIntro.eyebrow} title={storyIntro.title} lead={storyIntro.lead} />
+
+      <Section
+        eyebrow="Timeline"
+        title="How it happened"
+        className="border-t border-xr-line"
+      >
+        <Timeline eras={storyTimeline} />
+      </Section>
+
+      <Section
+        eyebrow="Philosophy"
+        title={storyValues.title}
+        className="border-t border-xr-line"
+      >
+        <Card hud className="max-w-2xl">
+          <ul className="space-y-3 text-sm text-xr-mist">
+            {storyValues.items.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-xr-green" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </Section>
     </>
   );
 }

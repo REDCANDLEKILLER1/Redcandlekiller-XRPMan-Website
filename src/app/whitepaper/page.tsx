@@ -1,28 +1,13 @@
 import type { Metadata } from "next";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Card } from "@/components/ui/Card";
-import { whitepaper, type WhitepaperLabel } from "@/content/whitepaper";
+import { MaturityLabel } from "@/components/ui/MaturityLabel";
+import { whitepaper } from "@/content/whitepaper";
 
 export const metadata: Metadata = {
   title: "Whitepaper",
   description: `${whitepaper.title} — ${whitepaper.subtitle}`,
 };
-
-const labelStyles: Record<WhitepaperLabel, string> = {
-  CURRENT: "border-xr-green/40 text-xr-green",
-  "IN BUILD": "border-status-build/40 text-status-build",
-  "FUTURE DIRECTION": "border-status-future/40 text-status-future",
-};
-
-function LabelBadge({ label }: { label: WhitepaperLabel }) {
-  return (
-    <span
-      className={`inline-flex rounded-badge border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${labelStyles[label]}`}
-    >
-      {label}
-    </span>
-  );
-}
 
 export default function WhitepaperPage() {
   return (
@@ -60,7 +45,7 @@ export default function WhitepaperPage() {
       </header>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[16rem_1fr]">
-        {/* Chapter navigation — sticky on desktop, plain list on mobile. */}
+        {/* Chapter navigation — sticky on desktop. */}
         <nav
           aria-label="Whitepaper chapters"
           className="no-print lg:sticky lg:top-24 lg:self-start"
@@ -83,7 +68,7 @@ export default function WhitepaperPage() {
           </ol>
         </nav>
 
-        {/* Chapter content shells */}
+        {/* Chapters */}
         <div className="min-w-0 space-y-8">
           <MediaSlot id="IMG-WP-001" />
           {whitepaper.chapters.map((chapter) => (
@@ -96,32 +81,34 @@ export default function WhitepaperPage() {
                 <span className="font-mono text-xs text-xr-dim">
                   {String(chapter.number).padStart(2, "0")}
                 </span>
-                <h2 className="text-xl font-bold text-xr-text">
-                  {chapter.title}
-                </h2>
-                {chapter.label && <LabelBadge label={chapter.label} />}
+                <h2 className="text-xl font-bold text-xr-text">{chapter.title}</h2>
+                {chapter.label && <MaturityLabel label={chapter.label} />}
               </div>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-xr-mist">
+              <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
                 {chapter.summary}
               </p>
+
               {chapter.sections.map((section) => (
                 <section key={section.id} id={section.id} className="mt-6 scroll-mt-24">
                   <div className="flex flex-wrap items-center gap-3">
                     <h3 className="text-base font-semibold text-xr-text">
                       {section.heading}
                     </h3>
-                    {section.label && <LabelBadge label={section.label} />}
+                    {section.label && <MaturityLabel label={section.label} />}
                   </div>
                   {section.paragraphs.map((p, i) => (
-                    <p key={i} className="mt-2 text-sm leading-relaxed text-xr-mist">
+                    <p key={i} className="mt-2 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
                       {p}
                     </p>
                   ))}
                 </section>
               ))}
-              <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
-                Full chapter content pending — Phase 0 structural shell
-              </p>
+
+              {chapter.sections.length === 0 && (
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                  Draft held pending fresh audit
+                </p>
+              )}
             </article>
           ))}
 

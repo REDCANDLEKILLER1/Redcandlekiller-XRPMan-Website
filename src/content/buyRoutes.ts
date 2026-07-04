@@ -43,7 +43,13 @@ export const buyRouteNotes = {
   firstParty:
     "Operated by the XRPMan / RedCandleKiller ecosystem. Always confirm the exact domain before connecting a wallet.",
   thirdParty:
-    "Independent platforms not operated by XRPMan. Verified third-party routes will be listed here after review — none are published in Phase 0.",
+    "Independent platforms not operated by XRPMan. Verified third-party routes will be listed here after review — none are published yet.",
   verifyIdentity:
     "Before buying, verify the token against the exact issuer address and currency hex shown on this site. Impersonation tokens exist on every ledger.",
 } as const;
+
+// Clarifications about domains that are NOT trading terminals, to
+// prevent stale links from being treated as official buy routes.
+export const buyRouteClarifications: string[] = [
+  "RedCandleKiller.xyz is not a token terminal. That domain has changed and is no longer the trading interface — use the first-party terminals above.",
+] as const;

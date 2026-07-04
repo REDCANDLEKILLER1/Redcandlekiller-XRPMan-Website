@@ -19,7 +19,7 @@ export default function BuyPage() {
         lead="Two first-party terminals are the primary routes. Verify the token identity below before trading anywhere."
       >
         <div className="mb-8">
-          <MediaSlot id="IMG-HOME-004" />
+          <MediaSlot id="IMG-HOME-004" priority />
         </div>
         <BuyRoutesBlock />
       </Section>
