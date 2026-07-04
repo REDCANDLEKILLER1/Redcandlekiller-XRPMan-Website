@@ -26,4 +26,24 @@ Official planning and build repository for the RedCandleKiller / XRPMan website.
 - `docs/ERROR_OBSERVABILITY_SPEC.md`
 - `docs/WHITEPAPER_PLAN.md`
 
+## Development
+
+Next.js App Router + TypeScript strict + Tailwind CSS. Vercel-ready.
+
+```bash
+npm install
+npm run dev     # local development (enables the diagnostics test triggers)
+npm run lint    # ESLint, zero warnings allowed
+npm test        # vitest — sanitizer, dedup, token constants, status taxonomy
+npm run build   # production build (all routes static)
+```
+
+Key structure:
+
+- `src/content/` — typed content modules; all copy and facts live here, not in components
+- `src/content/token.ts` — the single source of truth for the locked issuer / currency hex
+- `src/lib/status.ts` — locked project status taxonomy
+- `src/lib/errors/` — error observability core (sanitize → normalize → persist → toast)
+- `src/content/imageManifest.ts` — image slot manifest; components reference stable `IMG-*` IDs
+
 Do not invent token metrics, roadmap completions, partnerships, exchange listings, or financial claims. Anything dynamic must be verified before publication.
