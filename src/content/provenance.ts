@@ -33,3 +33,13 @@ export interface Sourced {
 export function publicOnly<T extends Sourced>(items: T[]): T[] {
   return items.filter((item) => isPublicFact(item.sourceStatus));
 }
+
+/**
+ * Render-safe accessor for a single field: returns the value only when
+ * its source status is cleared for public render, otherwise null. Use
+ * this on the render path (not just in tests) so internal/pending prose
+ * cannot slip through unconditionally.
+ */
+export function publicField<T>(status: SourceStatus, value: T): T | null {
+  return isPublicFact(status) ? value : null;
+}

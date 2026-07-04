@@ -39,6 +39,8 @@ export interface WhitepaperChapter {
   number: number;
   title: string;
   label?: WhitepaperLabel;
+  /** Provenance for the chapter summary prose (gated on the render path). */
+  summarySourceStatus: SourceStatus;
   summary: string;
   sections: WhitepaperSection[];
 }
@@ -82,6 +84,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "executive-summary",
       number: 1,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Executive Summary",
       label: "CURRENT",
       summary:
@@ -101,6 +104,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "builder-story",
       number: 2,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "The Founder / Builder Story",
       label: "CURRENT",
       summary:
@@ -120,6 +124,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "why-xrpman",
       number: 3,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Why XRPMan Exists",
       label: "CURRENT",
       summary:
@@ -139,6 +144,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "token-identity",
       number: 4,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Token Identity and Verification",
       label: "CURRENT",
       summary:
@@ -158,6 +164,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "ecosystem-today",
       number: 5,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "The Ecosystem Today",
       label: "IN BUILD",
       summary:
@@ -177,6 +184,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "product-philosophy",
       number: 6,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Product Philosophy",
       label: "CURRENT",
       summary:
@@ -195,6 +203,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "creative-ip",
       number: 7,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Creative IP Layer",
       label: "IN BUILD",
       summary:
@@ -213,6 +222,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "intelligence-layer",
       number: 8,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Intelligence and Monitoring Layer",
       label: "IN BUILD",
       summary:
@@ -231,6 +241,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "wallet-layer",
       number: 9,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Wallet and Access Layer",
       label: "IN BUILD",
       summary:
@@ -249,6 +260,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "market-tooling",
       number: 10,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Trading and Market Tooling Layer",
       label: "IN BUILD",
       summary:
@@ -267,6 +279,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "community-layer",
       number: 11,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Community Layer",
       label: "CURRENT",
       summary: "X, Telegram, recurring shows, collaborators, and education.",
@@ -284,6 +297,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "economic-model",
       number: 12,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Economic Model",
       label: "FUTURE DIRECTION",
       summary:
@@ -293,6 +307,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "roadmap",
       number: 13,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Roadmap",
       label: "FUTURE DIRECTION",
       summary:
@@ -302,6 +317,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "risk",
       number: 14,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Risk and Limitations",
       label: "CURRENT",
       summary:
@@ -320,6 +336,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "governance",
       number: 15,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Governance and Decision-Making",
       label: "CURRENT",
       summary: "Owner-led direction today, described honestly.",
@@ -337,6 +354,7 @@ export const whitepaper: WhitepaperDocument = {
     {
       id: "closing-thesis",
       number: 16,
+      summarySourceStatus: "OWNER_CONFIRMED",
       title: "Closing Thesis",
       label: "CURRENT",
       summary:

@@ -9,6 +9,7 @@ import { apps } from "@/content/apps";
 import { communityChannels, communityNote } from "@/content/community";
 import { ecosystem, ecosystemNote } from "@/content/ecosystem";
 import { storyIntro } from "@/content/history";
+import { publicField } from "@/content/provenance";
 import { mediaCategories } from "@/content/media";
 import { site } from "@/content/site";
 import { whitepaper } from "@/content/whitepaper";
@@ -88,9 +89,11 @@ export default function HomePage() {
       >
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="max-w-xl text-base leading-relaxed text-xr-mist">
-              {storyIntro.lead}
-            </p>
+            {publicField(storyIntro.sourceStatus, storyIntro.lead) && (
+              <p className="max-w-xl text-base leading-relaxed text-xr-mist">
+                {storyIntro.lead}
+              </p>
+            )}
             <div className="mt-6">
               <Link href="/story" className="btn-secondary">
                 Read the full story

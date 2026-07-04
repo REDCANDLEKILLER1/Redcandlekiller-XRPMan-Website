@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Card } from "@/components/ui/Card";
 import { MaturityLabel } from "@/components/ui/MaturityLabel";
-import { publicOnly } from "@/content/provenance";
+import { publicField, publicOnly } from "@/content/provenance";
 import { whitepaper } from "@/content/whitepaper";
 
 export const metadata: Metadata = {
@@ -73,8 +73,12 @@ export default function WhitepaperPage() {
         <div className="min-w-0 space-y-8">
           <MediaSlot id="IMG-WP-001" />
           {whitepaper.chapters.map((chapter) => {
-            // Only sections cleared for public render (provenance).
+            // Only sections + summary cleared for public render (provenance).
             const sections = publicOnly(chapter.sections);
+            const summary = publicField(
+              chapter.summarySourceStatus,
+              chapter.summary,
+            );
             return (
               <article
                 key={chapter.id}
@@ -88,9 +92,11 @@ export default function WhitepaperPage() {
                   <h2 className="text-xl font-bold text-xr-text">{chapter.title}</h2>
                   {chapter.label && <MaturityLabel label={chapter.label} />}
                 </div>
-                <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
-                  {chapter.summary}
-                </p>
+                {summary && (
+                  <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
+                    {summary}
+                  </p>
+                )}
 
                 {sections.map((section) => (
                   <section key={section.id} id={section.id} className="mt-6 scroll-mt-24">

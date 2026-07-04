@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { storyIntro, storyTimeline } from "../history";
 import {
   isPublicFact,
+  publicField,
   publicOnly,
   type SourceStatus,
   type Sourced,
@@ -25,6 +26,24 @@ describe("provenance guardrail", () => {
     ];
     expect(publicOnly(items).map((i) => i.id)).toEqual(["a", "c"]);
   });
+
+  it("publicField returns the value only for public statuses", () => {
+    expect(publicField("OWNER_CONFIRMED", "prose")).toBe("prose");
+    expect(publicField("EXTERNALLY_VERIFIED", "prose")).toBe("prose");
+    // The render path calls publicField; internal/pending must be withheld.
+    expect(publicField("INTERNAL_CONTEXT", "prose")).toBeNull();
+    expect(publicField("PENDING_VERIFICATION", "prose")).toBeNull();
+  });
+
+  it("gates a chapter-summary-shaped value by its provenance", () => {
+    // A chapter summary carrying INTERNAL_CONTEXT is not publicly renderable.
+    const internal = publicField("INTERNAL_CONTEXT", "Louisiana roots...");
+    expect(internal).toBeNull();
+    const pending = publicField("PENDING_VERIFICATION", "unverified claim");
+    expect(pending).toBeNull();
+    const ok = publicField("OWNER_CONFIRMED", "public summary");
+    expect(ok).toBe("public summary");
+  });
 });
 
 // Everything shipped in the public content modules must be cleared for
@@ -34,6 +53,7 @@ describe("shipped public content is provenance-cleared", () => {
   const statuses: SourceStatus[] = [
     storyIntro.sourceStatus,
     ...storyTimeline.map((e) => e.sourceStatus),
+    ...whitepaper.chapters.map((c) => c.summarySourceStatus),
     ...whitepaper.chapters.flatMap((c) => c.sections.map((s) => s.sourceStatus)),
   ];
 

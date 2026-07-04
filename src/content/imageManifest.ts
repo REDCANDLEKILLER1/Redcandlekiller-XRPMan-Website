@@ -5,12 +5,13 @@
 // representative breakpoints (mobile 390 px, desktop 1440 px).
 // Mirrored into docs/IMAGE_MANIFEST.md and docs/IMAGE_BATCH_01_LOCK.md.
 //
-// Width model (fixed per Phase 1 audit):
+// Width/size model (fixed per Phase 1 audit):
 //   desktop.renderedWidth / mobile.renderedWidth = MEASURED CSS px the
-//     slot occupies in layout at that breakpoint. 0 = not rendered at
-//     that breakpoint (e.g. a hero variant hidden on the other size).
-//   sourceWidth = recommended SOURCE ART width in px for generation
-//     (≈2× the largest rendered width, for retina + the widest context).
+//     slot occupies at that breakpoint. 0 = not rendered there.
+//   sourceDimensions = EXACT canonical source canvas (width × height, px)
+//     to generate against. Canvas = the WIDEST required layout aspect, so
+//     narrower/taller responsive containers crop horizontally at the
+//     focal point. This is the number the generator uses.
 // Aspect ratios are the rendered-container ratios.
 //
 // Principles: fewer strong cinematic assets; imagery only where it
@@ -45,6 +46,13 @@ export interface ImageTargetSpec {
   aspectRatio: AspectRatio;
 }
 
+export interface SourceDimensions {
+  /** Exact source canvas width in px. */
+  width: number;
+  /** Exact source canvas height in px. */
+  height: number;
+}
+
 export interface ImageSlotDef {
   /** Immutable manifest ID, e.g. "IMG-HOME-001". */
   id: string;
@@ -59,8 +67,10 @@ export interface ImageSlotDef {
   desktop: ImageTargetSpec;
   /** Measured at mobile 390 px. */
   mobile: ImageTargetSpec;
-  /** Recommended SOURCE art width in px for generation (≈2× largest render). */
-  sourceWidth: number;
+  /** Exact canonical source canvas to generate against. */
+  sourceDimensions: SourceDimensions;
+  /** The rendered container aspect the source canvas matches (widest). */
+  sourceAspectRatio: AspectRatio;
   /** One source image can be cropped for both breakpoints (object-position). */
   responsiveCrop: boolean;
   /** Distinct desktop and mobile art is required (do not just crop). */
@@ -89,11 +99,12 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "character center-right; left third croppable behind headline",
     desktop: { renderedWidth: 524, aspectRatio: "16/9" },
     mobile: { renderedWidth: 0, aspectRatio: "16/9" },
-    sourceWidth: 1280,
+    sourceDimensions: { width: 1280, height: 720 },
+    sourceAspectRatio: "16/9",
     responsiveCrop: false,
     separateArt: true,
     aspectClass: "aspect-video",
-    note: "Desktop hero only (hidden below sm). ~524px in the 2-col hero. Pairs with IMG-HOME-002.",
+    note: "Desktop hero only (hidden below sm). Pairs with IMG-HOME-002.",
   }),
   def({
     id: "IMG-HOME-002",
@@ -104,11 +115,12 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "character centered, head in top 40%",
     desktop: { renderedWidth: 0, aspectRatio: "4/5" },
     mobile: { renderedWidth: 320, aspectRatio: "4/5" },
-    sourceWidth: 720,
+    sourceDimensions: { width: 720, height: 900 },
+    sourceAspectRatio: "4/5",
     responsiveCrop: false,
     separateArt: true,
     aspectClass: "aspect-[4/5]",
-    note: "Mobile hero only (shown below sm, capped at max-w-xs = 320px). Pairs with IMG-HOME-001.",
+    note: "Mobile hero only (shown below sm, capped at 320px). Pairs with IMG-HOME-001.",
   }),
   def({
     id: "IMG-HOME-005",
@@ -119,7 +131,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "builder at desk, center; survives 3/2↔16/9 crop",
     desktop: { renderedWidth: 524, aspectRatio: "16/9" },
     mobile: { renderedWidth: 358, aspectRatio: "3/2" },
-    sourceWidth: 1200,
+    sourceDimensions: { width: 1200, height: 675 },
+    sourceAspectRatio: "16/9",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
@@ -133,7 +146,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "montage grid; center-weighted, edges croppable",
     desktop: { renderedWidth: 1088, aspectRatio: "16/9" },
     mobile: { renderedWidth: 358, aspectRatio: "3/2" },
-    sourceWidth: 2176,
+    sourceDimensions: { width: 2176, height: 1224 },
+    sourceAspectRatio: "16/9",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
@@ -148,7 +162,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "shield center; symmetrical",
     desktop: { renderedWidth: 524, aspectRatio: "16/9" },
     mobile: { renderedWidth: 358, aspectRatio: "3/2" },
-    sourceWidth: 1200,
+    sourceDimensions: { width: 1200, height: 675 },
+    sourceAspectRatio: "16/9",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
@@ -162,7 +177,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "two gateways balanced left/right; safe center for divider",
     desktop: { renderedWidth: 1088, aspectRatio: "16/9" },
     mobile: { renderedWidth: 358, aspectRatio: "3/2" },
-    sourceWidth: 2176,
+    sourceDimensions: { width: 2176, height: 1224 },
+    sourceAspectRatio: "16/9",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
@@ -176,7 +192,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "warning glyph center; symmetrical",
     desktop: { renderedWidth: 524, aspectRatio: "16/9" },
     mobile: { renderedWidth: 358, aspectRatio: "3/2" },
-    sourceWidth: 1200,
+    sourceDimensions: { width: 1200, height: 675 },
+    sourceAspectRatio: "16/9",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
@@ -190,7 +207,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "central hub; radiating nodes; center-weighted",
     desktop: { renderedWidth: 1088, aspectRatio: "16/9" },
     mobile: { renderedWidth: 358, aspectRatio: "3/2" },
-    sourceWidth: 2176,
+    sourceDimensions: { width: 2176, height: 1224 },
+    sourceAspectRatio: "16/9",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
@@ -204,10 +222,12 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "title-safe center; low detail (heading sits above it)",
     desktop: { renderedWidth: 792, aspectRatio: "21/9" },
     mobile: { renderedWidth: 358, aspectRatio: "16/9" },
-    sourceWidth: 1600,
+    sourceDimensions: { width: 1600, height: 686 },
+    sourceAspectRatio: "21/9",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-video sm:aspect-[21/9]",
+    note: "Canonical canvas is the widest (21/9); the 16/9 mobile container crops the sides.",
   }),
   def({
     id: "IMG-STORY-001",
@@ -218,11 +238,12 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "workbench center; warm-to-green light shift",
     desktop: { renderedWidth: 320, aspectRatio: "3/2" },
     mobile: { renderedWidth: 334, aspectRatio: "4/3" },
-    sourceWidth: 720,
+    sourceDimensions: { width: 720, height: 480 },
+    sourceAspectRatio: "3/2",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",
-    note: "Small timeline thumbnail (~320px desktop / ~334px mobile). Story opener → Batch 01.",
+    note: "Small timeline thumbnail. Story opener → Batch 01.",
   }),
 
   // ── Batch 02 — remaining story timeline ────────────────────
@@ -235,7 +256,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "character emerging; center",
     desktop: { renderedWidth: 320, aspectRatio: "3/2" },
     mobile: { renderedWidth: 334, aspectRatio: "4/3" },
-    sourceWidth: 720,
+    sourceDimensions: { width: 720, height: 480 },
+    sourceAspectRatio: "3/2",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",
@@ -249,7 +271,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "token core center; tools around",
     desktop: { renderedWidth: 320, aspectRatio: "3/2" },
     mobile: { renderedWidth: 334, aspectRatio: "4/3" },
-    sourceWidth: 720,
+    sourceDimensions: { width: 720, height: 480 },
+    sourceAspectRatio: "3/2",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",
@@ -263,7 +286,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     focalPoint: "two-figure composition; balanced",
     desktop: { renderedWidth: 320, aspectRatio: "3/2" },
     mobile: { renderedWidth: 334, aspectRatio: "4/3" },
-    sourceWidth: 720,
+    sourceDimensions: { width: 720, height: 480 },
+    sourceAspectRatio: "3/2",
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",

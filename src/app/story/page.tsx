@@ -3,6 +3,7 @@ import { Timeline } from "@/components/story/Timeline";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { storyIntro, storyTimeline, storyValues } from "@/content/history";
+import { publicField } from "@/content/provenance";
 
 export const metadata: Metadata = {
   title: "Story",
@@ -13,7 +14,11 @@ export const metadata: Metadata = {
 export default function StoryPage() {
   return (
     <>
-      <Section eyebrow={storyIntro.eyebrow} title={storyIntro.title} lead={storyIntro.lead} />
+      <Section
+        eyebrow={storyIntro.eyebrow}
+        title={storyIntro.title}
+        lead={publicField(storyIntro.sourceStatus, storyIntro.lead) ?? undefined}
+      />
 
       <Section
         eyebrow="Timeline"
