@@ -9,11 +9,12 @@ import { apps } from "@/content/apps";
 import { communityChannels, communityNote } from "@/content/community";
 import { ecosystem, ecosystemNote } from "@/content/ecosystem";
 import { storyIntro } from "@/content/history";
+import { publicField } from "@/content/provenance";
 import { mediaCategories } from "@/content/media";
 import { site } from "@/content/site";
 import { whitepaper } from "@/content/whitepaper";
 
-// Homepage — section order locked by the master plan:
+// Homepage — locked 11-section order:
 // hero → token identity → buy → story → ecosystem → apps → media →
 // transparency → whitepaper CTA → community → footer (global).
 export default function HomePage() {
@@ -21,8 +22,8 @@ export default function HomePage() {
     <>
       {/* 1 — Cinematic hero */}
       <section className="relative overflow-hidden border-b border-xr-line">
-        <div className="pointer-events-none absolute inset-0 bg-hud-grid bg-grid" />
-        <div className="pointer-events-none absolute inset-0 bg-green-fade" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-hud-grid bg-grid" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-green-fade" />
         <div className="container-site relative grid gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="hud-label mb-4">Official site · XRP Ledger</p>
@@ -32,8 +33,10 @@ export default function HomePage() {
                 {site.tagline}
               </span>
             </h1>
-            <p className="mt-5 max-w-xl text-base text-xr-mist">
-              {site.mission}
+            <p className="mt-5 max-w-xl text-base text-xr-mist">{site.mission}</p>
+            <p className="mt-3 max-w-xl text-sm text-xr-dim">
+              XRPMan by {site.creator} — a builder-led ecosystem of tools,
+              creative IP, and community on the XRP Ledger.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={site.primaryCta.href} className="btn-primary">
@@ -46,7 +49,7 @@ export default function HomePage() {
           </div>
           <div>
             <MediaSlot id="IMG-HOME-001" priority className="hidden sm:block" />
-            <MediaSlot id="IMG-HOME-002" priority className="sm:hidden" />
+            <MediaSlot id="IMG-HOME-002" priority className="mx-auto max-w-xs sm:hidden" />
           </div>
         </div>
       </section>
@@ -56,9 +59,14 @@ export default function HomePage() {
         id="token-identity"
         eyebrow="02 · Verified identity"
         title="One token. One issuer. Verify everything."
-        lead="These identifiers are the only proof of the real $XRPMAN. They are locked and published from a single source of truth."
+        lead="These identifiers are the only proof of the real $XRPMAN — published from a single source of truth."
       >
         <TokenIdentityBlock />
+        <div className="mt-6">
+          <Link href="/token" className="btn-secondary">
+            Full token details
+          </Link>
+        </div>
       </Section>
 
       {/* 3 — Buy routes */}
@@ -80,15 +88,19 @@ export default function HomePage() {
         className="border-t border-xr-line"
       >
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <p className="max-w-xl text-base leading-relaxed text-xr-mist">
-            {storyIntro.body}
-          </p>
+          <div>
+            {publicField(storyIntro.sourceStatus, storyIntro.lead) && (
+              <p className="max-w-xl text-base leading-relaxed text-xr-mist">
+                {storyIntro.lead}
+              </p>
+            )}
+            <div className="mt-6">
+              <Link href="/story" className="btn-secondary">
+                Read the full story
+              </Link>
+            </div>
+          </div>
           <MediaSlot id="IMG-HOME-005" />
-        </div>
-        <div className="mt-6">
-          <Link href="/story" className="btn-secondary">
-            Read the full story
-          </Link>
         </div>
       </Section>
 
@@ -103,8 +115,11 @@ export default function HomePage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ecosystem.slice(0, 6).map((entry) => (
             <Card key={entry.id}>
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center justify-between gap-2">
                 <h3 className="text-base font-bold text-xr-text">{entry.name}</h3>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                  {entry.category}
+                </span>
               </div>
               <div className="mt-2">
                 <StatusBadge status={entry.status} verified={entry.statusVerified} />
@@ -125,10 +140,10 @@ export default function HomePage() {
         id="apps"
         eyebrow="06 · Apps"
         title="Product directory"
-        lead="Exact deployment states, links, and screenshots land as they are verified — no app is called live until it is."
+        lead="Exact deployment states and links appear as they are verified — no app is called live until it is."
         className="border-t border-xr-line"
       >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map((app) => (
             <Card key={app.id}>
               <h3 className="text-sm font-bold text-xr-text">{app.name}</h3>
@@ -150,7 +165,7 @@ export default function HomePage() {
       <Section
         id="media"
         eyebrow="07 · Creative universe"
-        title="Comics. Music. Art. Story."
+        title="Comics. Music. Art. Games."
         lead="The XRPMan creative universe is part of the identity, not a side project."
         className="border-t border-xr-line"
       >
@@ -182,22 +197,17 @@ export default function HomePage() {
       >
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
           <ul className="space-y-3 text-sm text-xr-mist">
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-xr-green" />
-              Exact issuer and currency hex published from one source of truth
-            </li>
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-xr-green" />
-              No invented market stats, holder counts, or supply figures
-            </li>
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-xr-green" />
-              First-party and third-party services visibly distinct
-            </li>
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-xr-green" />
-              Scam and impersonation guidance
-            </li>
+            {[
+              "Exact issuer and currency hex from one source of truth",
+              "No invented market stats, holder counts, or supply figures",
+              "First-party and third-party services visibly distinct",
+              "Scam and impersonation guidance",
+            ].map((line) => (
+              <li key={line} className="flex gap-3">
+                <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-xr-green" />
+                {line}
+              </li>
+            ))}
           </ul>
           <MediaSlot id="IMG-HOME-009" />
         </div>
@@ -244,6 +254,11 @@ export default function HomePage() {
               </p>
             </Card>
           ))}
+        </div>
+        <div className="mt-6">
+          <Link href="/community" className="btn-secondary">
+            Join the community
+          </Link>
         </div>
       </Section>
     </>

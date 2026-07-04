@@ -1,32 +1,53 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
-import { communityChannels, communityNote } from "@/content/community";
+import {
+  communityChannels,
+  communityNote,
+  communityTouchpoints,
+} from "@/content/community";
 
 export const metadata: Metadata = {
   title: "Community",
   description:
-    "The XRPMan community — X, Telegram, and recurring shows. Official links published after verification.",
+    "The XRPMan community — X, Telegram, shows and spaces, and collaborators. Official links published after verification.",
 };
 
 export default function CommunityPage() {
   return (
-    <Section
-      eyebrow="Community"
-      title="Built with the community"
-      lead={communityNote}
-    >
-      <div className="grid gap-4 sm:grid-cols-3">
-        {communityChannels.map((channel) => (
-          <Card key={channel.id} hud>
-            <h2 className="text-base font-bold text-xr-text">{channel.name}</h2>
-            <p className="mt-2 text-sm text-xr-mist">{channel.summary}</p>
-            <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
-              Official link pending verification
-            </p>
-          </Card>
-        ))}
-      </div>
-    </Section>
+    <>
+      <Section
+        eyebrow="Community"
+        title="Built with the community"
+        lead={communityNote}
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          {communityChannels.map((channel) => (
+            <Card key={channel.id} hud>
+              <h2 className="text-base font-bold text-xr-text">{channel.name}</h2>
+              <p className="mt-2 text-sm text-xr-mist">{channel.summary}</p>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                Official link pending verification
+              </p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Participation"
+        title="Collaborators & touchpoints"
+        className="border-t border-xr-line"
+      >
+        <div className="grid gap-4 lg:grid-cols-2">
+          {communityTouchpoints.map((t) => (
+            <Card key={t.title}>
+              <h2 className="text-sm font-bold text-xr-text">{t.title}</h2>
+              <p className="mt-2 text-sm text-xr-mist">{t.body}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }

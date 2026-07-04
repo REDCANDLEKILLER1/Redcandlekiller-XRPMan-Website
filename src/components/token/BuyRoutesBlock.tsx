@@ -1,6 +1,10 @@
 import { Card } from "@/components/ui/Card";
 import { ExternalLink } from "@/components/ui/ExternalLink";
-import { buyRouteNotes, buyRoutes } from "@/content/buyRoutes";
+import {
+  buyRouteClarifications,
+  buyRouteNotes,
+  buyRoutes,
+} from "@/content/buyRoutes";
 
 /** First-party vs third-party buy routes — labeling is non-negotiable. */
 export function BuyRoutesBlock() {
@@ -67,6 +71,15 @@ export function BuyRoutesBlock() {
           </div>
         )}
       </div>
+
+      {buyRouteClarifications.map((note) => (
+        <p
+          key={note}
+          className="rounded-card border border-severity-warning/30 bg-severity-warning/5 p-3 text-xs text-xr-text"
+        >
+          {note}
+        </p>
+      ))}
 
       <p className="text-xs text-xr-dim">{buyRouteNotes.verifyIdentity}</p>
     </div>

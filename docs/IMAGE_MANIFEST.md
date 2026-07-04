@@ -4,6 +4,13 @@ Status: planning only. Generate after layout slots are locked.
 Production method: batches of 10 images.
 Delivery method: commit approved optimized assets to this repository so Claude can retrieve exact files by path.
 
+> **Phase 1 update (2026-07-04):** The batch concepts below were a planning
+> *hypothesis*. They have now been validated/revised against the real,
+> responsive site layouts. The authoritative, layout-derived spec is
+> **`docs/IMAGE_BATCH_01_LOCK.md`** (mirrored by `lockedSlots` in
+> `src/content/imageManifest.ts`). See **“Phase 1 reconciliation”** at the
+> bottom of this file for exactly what was removed, merged, resized, or split.
+
 ## Rules
 
 - Do not generate final assets until page layout and aspect ratios are confirmed.
@@ -133,3 +140,45 @@ Delivery method: commit approved optimized assets to this repository so Claude c
 8. Open PR with contact sheet / screenshot evidence.
 9. Merge approved assets.
 10. Claude retrieves by exact repository path.
+
+## Phase 1 reconciliation (hypothesis → real layout)
+
+The old batch lists proposed ~50 concepts. Against the actual Phase 1 site,
+the locked set is **13 slots** (Batch 01 = 10, Batch 02 = 3). The homepage and
+high-priority pages drove the first batch; the rest of the old concepts were
+not needed to build a coherent, non-noisy site.
+
+**Removed (no image — replaced by HUD/CSS + HTML text, or would duplicate a scene):**
+
+- `IMG-HOME-003` (token seal) and `IMG-TOKEN-001` (issuer seal) — token
+  identity is communicated with HTML + copy buttons; two near-identical “seal”
+  scenes added no value.
+- `IMG-HOME-006` (homepage ecosystem map) — would duplicate `IMG-ECO-010` on
+  `/ecosystem`. Homepage ecosystem section uses status-badged cards instead.
+- `IMG-HOME-007` (apps HUD background) — apps directory reads better as
+  text + status cards; background art would be decorative filler.
+- `IMG-HOME-010` (whitepaper CTA horizon) — would duplicate `IMG-WP-001`; the
+  homepage whitepaper CTA is intentionally text-only.
+- `IMG-TOKEN-002…010`, `IMG-ECO-001…009`, `IMG-STORY-002/003/005…008`,
+  `IMG-WP-002…010` — dropped from active use. The **per-card** ecosystem/app
+  thumbnails (`IMG-ECO-001…009`) were explicitly avoided: cards use HUD/CSS +
+  status badges, not one image each.
+
+**Repurposed / resized:**
+
+- `IMG-HOME-004` — kept, but its home *section* became the dedicated `/buy`
+  page hero (route updated to `/buy`).
+- `IMG-HOME-008` — now serves double duty: homepage media section **and** the
+  `/media` page hero (single asset, no duplicate scene).
+- Story thumbnails (`IMG-STORY-001/004/009/010`) — resized to small ~320 px
+  desktop timeline thumbnails (were envisioned as large 16:9 scenes).
+
+**Split:**
+
+- The hero is the only **separate desktop/mobile art** pair
+  (`IMG-HOME-001` 16/9 desktop + `IMG-HOME-002` 4/5 mobile). Every other slot
+  is one source cropped responsively.
+
+Net: fewer, stronger cinematic assets; no per-card imagery; no duplicate
+scenes; all page copy in HTML. Batches 02–06 in the sections above remain
+**planning hypotheses** to be validated in later phases the same way.

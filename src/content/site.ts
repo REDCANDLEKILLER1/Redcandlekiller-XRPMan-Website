@@ -3,7 +3,7 @@
 // inside page components.
 // ─────────────────────────────────────────────────────────────
 
-export const APP_VERSION = "0.1.0-phase-0" as const;
+export const APP_VERSION = "0.2.0-phase-1" as const;
 
 export const site = {
   name: "XRPMan",

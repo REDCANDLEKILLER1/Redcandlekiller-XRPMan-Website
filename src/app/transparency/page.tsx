@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { MediaSlot } from "@/components/media/MediaSlot";
 import { TokenIdentityBlock } from "@/components/token/TokenIdentityBlock";
 import { Card } from "@/components/ui/Card";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { MaturityLabel } from "@/components/ui/MaturityLabel";
 import { Section } from "@/components/ui/Section";
-import { buyRoutes } from "@/content/buyRoutes";
+import {
+  domainClarifications,
+  dynamicStatDisclosures,
+  officialDomains,
+  scamWarnings,
+  softwareStatusDisclosure,
+} from "@/content/transparency";
 
 export const metadata: Metadata = {
   title: "Transparency",
   description:
-    "XRPMan transparency — verified token identity, official links, first-party vs third-party services, and risk disclosures.",
+    "XRPMan transparency — verified token identity, official domains, first-party vs third-party services, scam warnings, and disclosure of what is current, in build, or future direction.",
 };
 
 export default function TransparencyPage() {
@@ -16,63 +23,104 @@ export default function TransparencyPage() {
     <>
       <Section
         eyebrow="Transparency"
-        title="Token identity and verification"
-        lead="This page is the canonical verification reference. If a link or claim is not listed here, treat it as unofficial."
+        title="What is verified, and what is pending"
+        lead="This page is the canonical verification reference. If a link or claim is not listed here, treat it as unofficial. Everything is labeled current, in build, or future direction."
+      >
+        <div className="flex flex-wrap gap-2">
+          <MaturityLabel label="CURRENT" />
+          <MaturityLabel label="IN BUILD" />
+          <MaturityLabel label="FUTURE DIRECTION" />
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Token identity"
+        title="Official token identity"
+        className="border-t border-xr-line"
       >
         <TokenIdentityBlock />
       </Section>
 
       <Section
         eyebrow="Official services"
-        title="Known first-party services"
-        lead="Only these services are operated by the XRPMan ecosystem. Everything else is third-party."
+        title="Official domains & first-party services"
+        lead="Only these domains are operated by the XRPMan ecosystem. Everything else is third-party."
         className="border-t border-xr-line"
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {buyRoutes
-            .filter((r) => r.party === "FIRST_PARTY")
-            .map((r) => (
-              <Card key={r.id}>
-                <p className="font-mono text-base font-bold text-xr-text">{r.name}</p>
-                <p className="mt-2 text-sm text-xr-mist">{r.description}</p>
-              </Card>
-            ))}
+          {officialDomains.map((d) => (
+            <Card key={d.name}>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-base font-bold text-xr-text">{d.name}</p>
+                <MaturityLabel label="IN BUILD" />
+              </div>
+              <p className="mt-2 text-sm text-xr-mist">{d.role}</p>
+              <div className="mt-4">
+                <ExternalLink href={d.url} className="text-sm font-semibold">
+                  Open {d.name}
+                </ExternalLink>
+              </div>
+            </Card>
+          ))}
+        </div>
+        <div className="mt-4 space-y-3">
+          {domainClarifications.map((c) => (
+            <div
+              key={c.title}
+              className="rounded-card border border-severity-warning/30 bg-severity-warning/5 p-4"
+            >
+              <p className="text-sm font-semibold text-xr-text">{c.title}</p>
+              <p className="mt-1 text-sm text-xr-mist">{c.body}</p>
+            </div>
+          ))}
         </div>
         <p className="mt-4 text-xs text-xr-dim">
-          Official community links (X, Telegram) are pending owner
-          confirmation and will be published here once verified.
+          Official community links (X, Telegram) are pending owner confirmation
+          and will be published on the community page once verified.
         </p>
       </Section>
 
       <Section
-        eyebrow="Risk & scams"
-        title="Disclosures and impersonation guidance"
+        eyebrow="Scams & impersonation"
+        title="Stay safe"
         className="border-t border-xr-line"
       >
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-          <ul className="space-y-3 text-sm text-xr-mist">
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-severity-warning" />
-              Digital assets are volatile and can lose value. Nothing here is
-              financial advice.
-            </li>
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-severity-warning" />
-              Wallet and supply disclosures will be published only after
-              verification — never estimated.
-            </li>
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-severity-warning" />
-              Anyone can copy a token name. Always confirm the exact issuer
-              address and currency hex before setting a trustline.
-            </li>
-            <li className="flex gap-3">
-              <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-severity-warning" />
-              XRPMan will never DM you asking for seeds, private keys, or
-              payments.
-            </li>
-          </ul>
-          <MediaSlot id="IMG-HOME-009" />
+        <div className="grid gap-4 lg:grid-cols-3">
+          {scamWarnings.map((w) => (
+            <Card key={w.title}>
+              <h3 className="text-sm font-bold text-xr-text">{w.title}</h3>
+              <p className="mt-2 text-sm text-xr-mist">{w.body}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Disclosures"
+        title="Data, wallet & software status"
+        className="border-t border-xr-line"
+      >
+        <div className="grid gap-4 lg:grid-cols-2">
+          {dynamicStatDisclosures.map((d) => (
+            <Card key={d.title}>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-bold text-xr-text">{d.title}</h3>
+                <MaturityLabel label="FUTURE DIRECTION" />
+              </div>
+              <p className="mt-2 text-sm text-xr-mist">{d.body}</p>
+            </Card>
+          ))}
+          <Card className="lg:col-span-2">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-xr-text">
+                {softwareStatusDisclosure.title}
+              </h3>
+              <MaturityLabel label="CURRENT" />
+            </div>
+            <p className="mt-2 text-sm text-xr-mist">
+              {softwareStatusDisclosure.body}
+            </p>
+          </Card>
         </div>
       </Section>
     </>
