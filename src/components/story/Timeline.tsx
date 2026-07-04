@@ -1,15 +1,17 @@
 import { MediaSlot } from "@/components/media/MediaSlot";
 import type { StoryEra } from "@/content/history";
+import { publicOnly } from "@/content/provenance";
 
 /**
  * Vertical timeline rail. On mobile it is a single stacked column;
  * on desktop the rail sits on the left with content to its right.
- * Only eras that carry an imageId show a MediaSlot.
+ * Only eras cleared for public render (provenance) are shown, and
+ * only eras that carry an imageId show a MediaSlot.
  */
 export function Timeline({ eras }: { eras: StoryEra[] }) {
   return (
     <ol className="relative space-y-10 border-l border-xr-steel pl-6 sm:space-y-14 sm:pl-8">
-      {eras.map((era) => (
+      {publicOnly(eras).map((era) => (
         <li key={era.id} id={era.id} className="relative scroll-mt-24">
           <span
             aria-hidden

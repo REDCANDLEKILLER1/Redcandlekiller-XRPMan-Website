@@ -1,9 +1,15 @@
+import type { SourceStatus } from "@/content/provenance";
+
 // ─────────────────────────────────────────────────────────────
 // Typed whitepaper schema + Phase 1 readable draft.
 // The final long-form whitepaper is NOT written yet. Chapters with
 // a strong planning source carry grounded draft sections; chapters
-// that need a fresh factual audit (economics) stay as labeled
-// shells. Maturity labels are visible throughout.
+// needing a fresh factual audit (economics) stay as labeled shells.
+// Maturity labels are visible throughout.
+//
+// Provenance: every section carries a sourceStatus; only public-
+// cleared sections render (see @/content/provenance). Personal/
+// family details are intentionally omitted from public copy.
 // ─────────────────────────────────────────────────────────────
 
 export const WHITEPAPER_LABELS = [
@@ -23,6 +29,7 @@ export interface WhitepaperChangelogEntry {
 export interface WhitepaperSection {
   id: string;
   heading: string;
+  sourceStatus: SourceStatus;
   label?: WhitepaperLabel;
   paragraphs: string[];
 }
@@ -62,7 +69,7 @@ export const whitepaper: WhitepaperDocument = {
       version: "v0.1.0-draft",
       date: "2026-07-04",
       notes:
-        "Phase 1 readable draft: grounded sections added to strong chapters; economics and roadmap detail held for a fresh audit. Not final.",
+        "Phase 1 readable draft: grounded sections added to strong chapters; economics and roadmap detail held for a fresh audit; per-section provenance added. Not final.",
     },
     {
       version: "v0.0.1-structure",
@@ -83,6 +90,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "es-overview",
           heading: "What XRPMan is",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "XRPMan is a builder-led ecosystem on the XRP Ledger that combines a token identity with software tools, wallet and trading interfaces, transaction-intelligence work, comics, music, games, and community participation.",
             "The thesis is simple: the project should be judged by what is actually built, shipped, used, and maintained — not by promises. This document separates what exists now from what is in build and what is only a possible future direction.",
@@ -96,14 +104,15 @@ export const whitepaper: WhitepaperDocument = {
       title: "The Founder / Builder Story",
       label: "CURRENT",
       summary:
-        "Louisiana roots, carpenter by trade, artist and builder by passion, father through all of it.",
+        "Louisiana roots, carpenter by trade, artist and builder by passion.",
       sections: [
         {
           id: "bs-roots",
           heading: "From the trade to the ledger",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
-            "RedCandleKiller builds from Louisiana: a carpenter by trade, an artist, musician, and comic creator by passion, a self-directed developer by necessity, and a father throughout. The creative work came first and still sets the tone.",
-            "XRPMan launched as a token on the XRP Ledger on January 21, 2025, giving that creative universe a home and a reason to build real software around it. Most of the work happens at night, around trade work and family — which is exactly why the roadmap favors shipping small and never overstating readiness.",
+            "RedCandleKiller builds from Louisiana: a carpenter by trade, an artist, musician, and comic creator by passion, and a self-directed developer by necessity. The creative work came first and still sets the tone.",
+            "XRPMan launched as a token on the XRP Ledger on January 21, 2025, giving that creative universe a home and a reason to build real software around it. Much of the work happens at night, around trade work — which is exactly why the roadmap favors shipping small and never overstating readiness.",
           ],
         },
       ],
@@ -119,6 +128,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "why-themes",
           heading: "Core themes",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "XRPMan exists to keep building independently: usable XRPL tools, creative IP tied to real output, and transparency about what is live versus experimental versus future-facing.",
             "The long-term view is ecosystem thinking rather than a single-product identity — a set of small, honest products that reinforce each other.",
@@ -137,6 +147,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "ti-locked",
           heading: "Locked identifiers",
+          sourceStatus: "EXTERNALLY_VERIFIED",
           paragraphs: [
             "Brand: XRPMan. Ticker: $XRPMAN. Issuer: rpCB8upQziQR6P5YbHnZZAqqTMePQ8pCTR. Currency hex: 245852504D414E00000000000000000000000000.",
             "The issuer address and currency hex together are the only proof of the real token. First-party terminals are dexrpl.xyz and xrpldex.xyz; any other interface is third-party. Supply, holder, liquidity, and market figures are not published without a timestamp and source.",
@@ -155,6 +166,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "et-status",
           heading: "Honest status for everything",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "Each system carries one status: LIVE, BETA, TESTNET, ACTIVE BUILD, EXPERIMENT, FUTURE OPTION, or ARCHIVED. Current work spans market terminals (dexrpl.xyz, xrpldex.xyz), wallet/multiwallet tooling, ShadowWatch monitoring, an NFT player, comics, music, Striker, and CODED game work.",
             "Statuses stay conservative until deployment state is confirmed, and planned capabilities are always kept separate from current ones.",
@@ -173,6 +185,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "pp-principles",
           heading: "Principles",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "Ship small and preserve rollback paths. Test first. Separate live, testnet, experiment, and future. Keep wallet safety explicit and never request seeds or keys. Prefer useful interfaces over hype, and make technical systems understandable to ordinary users.",
           ],
@@ -190,6 +203,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "cip-why",
           heading: "Not a side project",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "The creative universe — the XRPMan character, RedCandleKiller Comics, music releases, NFT media experiments, and game work — is part of the identity and distribution system, not decoration bolted onto a token.",
           ],
@@ -207,6 +221,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "il-shadowwatch",
           heading: "ShadowWatch and beyond",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "The direction covers wallet monitoring, transaction intelligence, entity discovery, and explainable alerts. ShadowWatch is described only by its verified current capabilities, with planned capabilities clearly separated.",
           ],
@@ -224,6 +239,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "wl-scope",
           heading: "Scope and safety",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "Possible directions include multiwallet access, watch-only views, and safe network separation. No custody, signing, or live-mainnet capability is claimed unless verified.",
           ],
@@ -241,6 +257,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "mt-terminals",
           heading: "First-party terminals",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "dexrpl.xyz and xrpldex.xyz are the first-party market interfaces. Striker is a separately governed trading / arbitrage system. Automated-trading, signing, and mainnet-execution claims stay strictly aligned to actual state.",
           ],
@@ -257,6 +274,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "cl-shape",
           heading: "How the community works",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "The community spans X, Telegram, recurring shows and spaces, collaborators, testers, and creators. Informal relationships are not presented as formal partnerships, and exact official links are published only once verified.",
           ],
@@ -292,6 +310,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "risk-list",
           heading: "Known risks",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "Digital assets are volatile and can lose value. Liquidity is not guaranteed. Third-party platforms carry their own risk. Software in beta or experiment can fail. Data accuracy has limits, and roadmap items are uncertain. Nothing here is financial advice.",
           ],
@@ -308,6 +327,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "gov-today",
           heading: "How decisions are made",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "Product direction is owner-led today, informed by community feedback and transparent roadmap updates. The project is not described as a DAO unless that is factually true for the relevant system.",
           ],
@@ -325,6 +345,7 @@ export const whitepaper: WhitepaperDocument = {
         {
           id: "close",
           heading: "The argument",
+          sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
             "XRPMan began as a token, but the long-term thesis is a builder ecosystem where software, creative IP, community, and XRPL utility reinforce each other. The value of the project should be judged by what is actually built, shipped, used, and maintained.",
           ],

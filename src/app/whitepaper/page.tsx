@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { Card } from "@/components/ui/Card";
 import { MaturityLabel } from "@/components/ui/MaturityLabel";
+import { publicOnly } from "@/content/provenance";
 import { whitepaper } from "@/content/whitepaper";
 
 export const metadata: Metadata = {
@@ -71,46 +72,50 @@ export default function WhitepaperPage() {
         {/* Chapters */}
         <div className="min-w-0 space-y-8">
           <MediaSlot id="IMG-WP-001" />
-          {whitepaper.chapters.map((chapter) => (
-            <article
-              key={chapter.id}
-              id={chapter.id}
-              className="print-block scroll-mt-24 border-t border-xr-line pt-8 first:border-t-0 first:pt-0"
-            >
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-xs text-xr-dim">
-                  {String(chapter.number).padStart(2, "0")}
-                </span>
-                <h2 className="text-xl font-bold text-xr-text">{chapter.title}</h2>
-                {chapter.label && <MaturityLabel label={chapter.label} />}
-              </div>
-              <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
-                {chapter.summary}
-              </p>
-
-              {chapter.sections.map((section) => (
-                <section key={section.id} id={section.id} className="mt-6 scroll-mt-24">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-base font-semibold text-xr-text">
-                      {section.heading}
-                    </h3>
-                    {section.label && <MaturityLabel label={section.label} />}
-                  </div>
-                  {section.paragraphs.map((p, i) => (
-                    <p key={i} className="mt-2 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
-                      {p}
-                    </p>
-                  ))}
-                </section>
-              ))}
-
-              {chapter.sections.length === 0 && (
-                <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
-                  Draft held pending fresh audit
+          {whitepaper.chapters.map((chapter) => {
+            // Only sections cleared for public render (provenance).
+            const sections = publicOnly(chapter.sections);
+            return (
+              <article
+                key={chapter.id}
+                id={chapter.id}
+                className="print-block scroll-mt-24 border-t border-xr-line pt-8 first:border-t-0 first:pt-0"
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="font-mono text-xs text-xr-dim">
+                    {String(chapter.number).padStart(2, "0")}
+                  </span>
+                  <h2 className="text-xl font-bold text-xr-text">{chapter.title}</h2>
+                  {chapter.label && <MaturityLabel label={chapter.label} />}
+                </div>
+                <p className="mt-3 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
+                  {chapter.summary}
                 </p>
-              )}
-            </article>
-          ))}
+
+                {sections.map((section) => (
+                  <section key={section.id} id={section.id} className="mt-6 scroll-mt-24">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="text-base font-semibold text-xr-text">
+                        {section.heading}
+                      </h3>
+                      {section.label && <MaturityLabel label={section.label} />}
+                    </div>
+                    {section.paragraphs.map((p, i) => (
+                      <p key={i} className="mt-2 max-w-2xl break-words text-sm leading-relaxed text-xr-mist">
+                        {p}
+                      </p>
+                    ))}
+                  </section>
+                ))}
+
+                {sections.length === 0 && (
+                  <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                    Draft held pending fresh audit
+                  </p>
+                )}
+              </article>
+            );
+          })}
 
           {/* Changelog */}
           <Card className="print-block">

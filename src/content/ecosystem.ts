@@ -22,7 +22,6 @@ export interface EcosystemEntry {
   /** False until the owner confirms the real deployment state. */
   statusVerified: boolean;
   summary: string;
-  imageId?: string;
   /** Only set when the deployment URL is confirmed public. */
   url?: string;
 }
@@ -36,7 +35,6 @@ export const ecosystem: EcosystemEntry[] = [
     statusVerified: false,
     summary:
       "First-party XRPL trading terminal. One of the two primary buy routes for $XRPMAN.",
-    imageId: "IMG-ECO-003",
     url: "https://dexrpl.xyz",
   },
   {
@@ -47,7 +45,6 @@ export const ecosystem: EcosystemEntry[] = [
     statusVerified: false,
     summary:
       "First-party XRPL DEX interface. The second primary buy route for $XRPMAN.",
-    imageId: "IMG-ECO-003",
     url: "https://xrpldex.xyz",
   },
   {
@@ -58,7 +55,6 @@ export const ecosystem: EcosystemEntry[] = [
     statusVerified: false,
     summary:
       "Wallet monitoring and transaction-intelligence work for the XRP Ledger. Capabilities are described only as verified, and planned features are kept separate from current ones.",
-    imageId: "IMG-ECO-001",
   },
   {
     id: "multiwallet",
@@ -68,7 +64,6 @@ export const ecosystem: EcosystemEntry[] = [
     statusVerified: false,
     summary:
       "Multiwallet access and watch-only tooling. No custody, signing, or live-mainnet claims until verified.",
-    imageId: "IMG-ECO-002",
   },
   {
     id: "nft-player",
@@ -77,7 +72,6 @@ export const ecosystem: EcosystemEntry[] = [
     status: "EXPERIMENT",
     statusVerified: false,
     summary: "NFT media viewing and playback experiments on the XRP Ledger.",
-    imageId: "IMG-ECO-004",
   },
   {
     id: "comics",
@@ -87,7 +81,6 @@ export const ecosystem: EcosystemEntry[] = [
     statusVerified: false,
     summary:
       "The comic and visual-IP universe around XRPMan and the RedCandleKiller identity.",
-    imageId: "IMG-ECO-005",
   },
   {
     id: "music-media",
@@ -96,7 +89,6 @@ export const ecosystem: EcosystemEntry[] = [
     status: "ACTIVE BUILD",
     statusVerified: false,
     summary: "Original music and media releases tied to the XRPMan universe.",
-    imageId: "IMG-ECO-006",
   },
   {
     id: "striker",
@@ -106,7 +98,6 @@ export const ecosystem: EcosystemEntry[] = [
     statusVerified: false,
     summary:
       "A separately governed trading / arbitrage system. Automated-trading, signing, and mainnet-execution claims stay strictly aligned to actual state.",
-    imageId: "IMG-ECO-007",
   },
   {
     id: "coded",
@@ -115,7 +106,6 @@ export const ecosystem: EcosystemEntry[] = [
     status: "EXPERIMENT",
     statusVerified: false,
     summary: "Game and interactive-storytelling work in the XRPMan universe.",
-    imageId: "IMG-ECO-008",
   },
   {
     id: "data-research",
@@ -125,7 +115,6 @@ export const ecosystem: EcosystemEntry[] = [
     statusVerified: false,
     summary:
       "Possible reusable XRPL data services, wallet-graph views, and research interfaces. Direction only — not committed.",
-    imageId: "IMG-ECO-009",
   },
 ];
 
