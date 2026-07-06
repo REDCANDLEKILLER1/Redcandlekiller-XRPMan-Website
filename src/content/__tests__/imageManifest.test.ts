@@ -50,4 +50,11 @@ describe("image slot lock integrity", () => {
     const ids = lockedSlots.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  it("every slot is wired to a committed asset (Batch 01 + 02 delivered)", () => {
+    for (const slot of lockedSlots) {
+      expect(slot.src, slot.id).toMatch(/^\/assets\/images\/.+\.webp$/);
+      expect(slot.state, slot.id).toBe("LIVE");
+    }
+  });
 });

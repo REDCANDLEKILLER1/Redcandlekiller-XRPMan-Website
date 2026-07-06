@@ -60,13 +60,34 @@ Other conventions:
 | 9 | IMG-WP-001 | `/whitepaper` | Cover | 792 px · 21/9 | 358 px · 16/9 | **1600 × 686** (21/9) | Responsive | Title-safe center, low detail |
 | 10 | IMG-STORY-001 | `/story` | Timeline — Louisiana roots | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive | Workbench center; warm→green light |
 
-## Batch 02 — remaining story timeline (3 assets) — ⏳ NEEDED (placeholders live)
+## Batch 02 — remaining story timeline (3 assets) — ✅ LIVE (2026-07-06)
 
-| # | ID | Route | Section | Desktop render | Mobile render | **Source canvas (W×H)** | Crop | Focal point |
-|---|----|-------|---------|----------------|---------------|-------------------------|------|-------------|
-| 11 | IMG-STORY-004 | `/story` | XRPMan launch | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive | Character emerging, center |
-| 12 | IMG-STORY-009 | `/story` | Token → ecosystem | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive | Token core center, tools around |
-| 13 | IMG-STORY-010 | `/story` | Present-day identity | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive | Two-figure composition, balanced |
+| # | ID | Route | Section | Desktop render | Mobile render | **Source canvas (W×H)** | Crop | Focal point | Source |
+|---|----|-------|---------|----------------|---------------|-------------------------|------|-------------|--------|
+| 11 | IMG-STORY-004 | `/story` | XRPMan launch | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive · `object-position 72% 50%` | Figure striding forward, right-of-center | B2-06 |
+| 12 | IMG-STORY-009 | `/story` | Token → ecosystem | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive · centered | Token core center, tools radiating | B2-02 |
+| 13 | IMG-STORY-010 | `/story` | Present-day identity | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive · `object-position 58% 50%` | Builder-creator center-right in workshop | B2-03 |
+
+### Batch 02 integration record (2026-07-06)
+
+Delivered from the 6-asset Batch 02 pack; the 3 above fill the remaining
+story-timeline slots. **No layout change** — same MediaSlot system, same
+720 × 480 source canvas, container aspects unchanged (no CLS). Every locked
+slot (13/13) is now LIVE; the HUD placeholder no longer renders anywhere.
+
+- Served WebP: `public/assets/images/IMG-STORY-00{4,9},010__*__720x480.webp`
+  (~284 KB total). PNG masters for all 6 pack assets archived at
+  `assets/originals/batch-02/` (kept, not served).
+- Off-center figures framed via CSS `object-position` (STORY-004 `72% 50%`,
+  STORY-010 `58% 50%`); STORY-009 is centered.
+- **Not wired (3 of 6):** `B2-01 launch-ledger-activation` (readable
+  "XRPL"/"LEDGER ACTIVE" text — NEEDS_REVIEW, violates text-free rule);
+  `B2-04 security-trust` and `B2-05 vision-future` (approved but map only to
+  sections without an existing image slot — wiring them would add new slots
+  = a layout change, deliberately deferred). Held for a future
+  owner/GPT-planned section pass.
+- QA: `/story` at 1440 / 768 / 390 — all three new images load and stay
+  framed; no horizontal overflow at 360 / 390 / 768 / 1440.
 
 ## Palette / style (all assets)
 
