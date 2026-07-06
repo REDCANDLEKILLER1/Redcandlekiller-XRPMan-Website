@@ -46,7 +46,9 @@ export function MediaSlot({ id, className = "", priority = false }: MediaSlotPro
           alt={slot.alt}
           fill
           priority={priority}
+          loading={priority ? undefined : "lazy"}
           className="object-cover"
+          style={slot.objectPosition ? { objectPosition: slot.objectPosition } : undefined}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 800px"
         />
         {isDev && <SlotDevTag slot={slot} />}

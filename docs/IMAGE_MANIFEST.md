@@ -1,6 +1,6 @@
 # XRPMan Website — Image Production Manifest
 
-Status: planning only. Generate after layout slots are locked.
+Status: **Batch 01 LIVE (10/10 wired).** Batch 02 (3 story thumbnails) pending.
 Production method: batches of 10 images.
 Delivery method: commit approved optimized assets to this repository so Claude can retrieve exact files by path.
 
@@ -10,6 +10,42 @@ Delivery method: commit approved optimized assets to this repository so Claude c
 > **`docs/IMAGE_BATCH_01_LOCK.md`** (mirrored by `lockedSlots` in
 > `src/content/imageManifest.ts`). See **“Phase 1 reconciliation”** at the
 > bottom of this file for exactly what was removed, merged, resized, or split.
+
+> **Batch 01 asset integration (2026-07-06):** The 10 approved Batch 01
+> WebP assets are committed and wired. See **“Batch 01 delivered”** below.
+
+## Batch 01 delivered (LIVE)
+
+Approved WebP served from **`public/assets/images/`** (referenced by
+`lockedSlots[].src`). Lossless PNG masters at the locked source dimensions are
+archived at **`assets/originals/batch-01/`** (kept, not served, so they don't
+bloat the deployment). Optimized WebP payload for all 10 wired images: ~2.5 MB.
+
+| ID | File (`/assets/images/…`) | Route | State |
+|----|---------------------------|-------|-------|
+| IMG-HOME-001 | `IMG-HOME-001__homepage-desktop-hero__1280x720.webp` | `/` | LIVE |
+| IMG-HOME-002 | `IMG-HOME-002__homepage-mobile-hero__720x900.webp` | `/` | LIVE |
+| IMG-HOME-005 | `IMG-HOME-005__builder-story-wide__1200x675.webp` | `/` | LIVE |
+| IMG-HOME-008 | `IMG-HOME-008__creative-universe-wide__2176x1224.webp` | `/`, `/media` | LIVE |
+| IMG-HOME-009 | `IMG-HOME-009__transparency-shield-wide__1200x675.webp` | `/` | LIVE |
+| IMG-HOME-004 | `IMG-HOME-004__buy-routes-twin-gateways__2176x1224.webp` | `/buy` | LIVE |
+| IMG-TOKEN-007 | `IMG-TOKEN-007__anti-impersonation-shield__1200x675.webp` | `/token` | LIVE |
+| IMG-ECO-010 | `IMG-ECO-010__ecosystem-map-wide__2176x1224.webp` | `/ecosystem` | LIVE |
+| IMG-WP-001 | `IMG-WP-001__whitepaper-vision-cover__1600x686.webp` | `/whitepaper` | LIVE |
+| IMG-STORY-001 | `IMG-STORY-001__louisiana-roots-workshop__720x480.webp` | `/story` | LIVE |
+
+Delivery rules honored: original filenames + IDs preserved; WebP optimized (PNG
+masters kept); only the homepage hero pair (IMG-HOME-001/002) is eager —
+everything else is `loading="lazy"`; focal points applied via CSS
+`object-position` where off-center (IMG-HOME-001 `72% 50%`, IMG-HOME-002
+`78% 45%`, IMG-HOME-005 / IMG-HOME-009 `47% 50%`; all others centered); no
+layout changes; container aspect ratios unchanged so no CLS. **0 unused
+assets** — all 10 map to a locked slot.
+
+**Batch 02 needed** (still HUD placeholders): `IMG-STORY-004` (XRPMan launch),
+`IMG-STORY-009` (token → ecosystem), `IMG-STORY-010` (present-day identity) —
+all `/story` timeline thumbnails, source canvas **720 × 480 (3/2)**, responsive
+crop to 4/3 on mobile, centered subjects readable at ~320 px.
 
 ## Rules
 

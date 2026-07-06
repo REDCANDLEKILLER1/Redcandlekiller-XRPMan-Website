@@ -18,9 +18,14 @@
 // adds value; NO one-image-per-card; no duplicate scenes; HTML text
 // over baked-in text; HUD/CSS decoration everywhere else.
 //
-// Final art is NOT generated yet: every `src` is null and every slot
-// renders a HUD placeholder until an approved asset is committed.
+// Batch 01 (10 slots) is LIVE: approved WebP committed under
+// /public/assets/images and wired via `src`. Batch 02 (3 story
+// thumbnails) is still PLANNED — those slots keep `src: null` and
+// render the HUD placeholder until approved art is committed.
+// PNG masters for Batch 01 are archived at assets/originals/batch-01.
 // ─────────────────────────────────────────────────────────────
+
+const IMG = "/assets/images";
 
 export type AspectRatio =
   | "16/9"
@@ -77,6 +82,13 @@ export interface ImageSlotDef {
   separateArt: boolean;
   /** Literal Tailwind responsive aspect classes for the render container. */
   aspectClass: string;
+  /**
+   * CSS object-position for the rendered image, derived from the approved
+   * focal point (e.g. "72% 50%"). Omitted = centered ("50% 50%"), which is
+   * the object-cover default. Set only when the subject is off-center so
+   * responsive crops never clip it.
+   */
+  objectPosition?: string;
   /** Exact repository path under /public once the asset is committed. */
   src: string | null;
   state: AssetApprovalState;
@@ -104,6 +116,9 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: false,
     separateArt: true,
     aspectClass: "aspect-video",
+    objectPosition: "72% 50%",
+    src: `${IMG}/IMG-HOME-001__homepage-desktop-hero__1280x720.webp`,
+    state: "LIVE",
     note: "Desktop hero only (hidden below sm). Pairs with IMG-HOME-002.",
   }),
   def({
@@ -120,6 +135,9 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: false,
     separateArt: true,
     aspectClass: "aspect-[4/5]",
+    objectPosition: "78% 45%",
+    src: `${IMG}/IMG-HOME-002__homepage-mobile-hero__720x900.webp`,
+    state: "LIVE",
     note: "Mobile hero only (shown below sm, capped at 320px). Pairs with IMG-HOME-001.",
   }),
   def({
@@ -136,6 +154,9 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
+    objectPosition: "47% 50%",
+    src: `${IMG}/IMG-HOME-005__builder-story-wide__1200x675.webp`,
+    state: "LIVE",
   }),
   def({
     id: "IMG-HOME-008",
@@ -151,6 +172,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
+    src: `${IMG}/IMG-HOME-008__creative-universe-wide__2176x1224.webp`,
+    state: "LIVE",
     note: "Full-width on /media (1088px); ~524px in the homepage 2-col media section. Sized for the larger context.",
   }),
   def({
@@ -167,6 +190,9 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
+    objectPosition: "47% 50%",
+    src: `${IMG}/IMG-HOME-009__transparency-shield-wide__1200x675.webp`,
+    state: "LIVE",
   }),
   def({
     id: "IMG-HOME-004",
@@ -182,6 +208,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
+    src: `${IMG}/IMG-HOME-004__buy-routes-twin-gateways__2176x1224.webp`,
+    state: "LIVE",
   }),
   def({
     id: "IMG-TOKEN-007",
@@ -197,6 +225,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
+    src: `${IMG}/IMG-TOKEN-007__anti-impersonation-shield__1200x675.webp`,
+    state: "LIVE",
   }),
   def({
     id: "IMG-ECO-010",
@@ -212,6 +242,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[3/2] sm:aspect-video",
+    src: `${IMG}/IMG-ECO-010__ecosystem-map-wide__2176x1224.webp`,
+    state: "LIVE",
   }),
   def({
     id: "IMG-WP-001",
@@ -227,6 +259,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-video sm:aspect-[21/9]",
+    src: `${IMG}/IMG-WP-001__whitepaper-vision-cover__1600x686.webp`,
+    state: "LIVE",
     note: "Canonical canvas is the widest (21/9); the 16/9 mobile container crops the sides.",
   }),
   def({
@@ -243,6 +277,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",
+    src: `${IMG}/IMG-STORY-001__louisiana-roots-workshop__720x480.webp`,
+    state: "LIVE",
     note: "Small timeline thumbnail. Story opener → Batch 01.",
   }),
 

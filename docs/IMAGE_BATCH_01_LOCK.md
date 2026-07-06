@@ -1,13 +1,28 @@
 # XRPMan — Image Batch 01 LOCK (Phase 1)
 
-Status: **LOCKED against real layouts** (measured at target breakpoints).
+Status: **LOCKED + LIVE** — all 10 Batch 01 assets integrated (2026-07-06).
 Source of truth: `src/content/imageManifest.ts` (`lockedSlots`).
-Do not generate final art until the owner approves this lock.
 
 Derived from actual shipped page geometry (content → layout → responsive QA →
 lock), not guessed ahead of design. Breakpoints checked: 360, 390, 768,
-1440 px — no horizontal overflow at any width. Every slot currently renders a
-HUD "Artwork pending" placeholder.
+1440 px — no horizontal overflow at any width, before or after wiring. All 10
+Batch 01 slots now render approved WebP; the 3 Batch 02 story thumbnails still
+render the HUD "Artwork pending" placeholder.
+
+## Integration record (2026-07-06)
+
+- Approved WebP committed to `public/assets/images/` (filenames + IDs
+  preserved). PNG masters archived at `assets/originals/batch-01/` (kept, not
+  served). Optimized payload ~2.5 MB for all 10.
+- Lazy-loading: only the homepage hero pair (IMG-HOME-001 desktop /
+  IMG-HOME-002 mobile) is eager (`priority`); every other slot is
+  `loading="lazy"`. The `/buy` hero's earlier `priority` was removed.
+- Focal points honored via CSS `object-position` on off-center art
+  (IMG-HOME-001 `72% 50%`, IMG-HOME-002 `78% 45%`, IMG-HOME-005 /
+  IMG-HOME-009 `47% 50%`); all others centered. No section moved; container
+  aspect ratios unchanged → no CLS.
+- QA: desktop 1440 / tablet 768 / mobile 390 screenshots captured for every
+  route; all wired images load and crop correctly at their focal points.
 
 ## Width / size model (read this)
 
@@ -30,7 +45,7 @@ Other conventions:
 - Aspect ratios are the *rendered container* ratios. All UI copy is HTML —
   **do not bake text into the art.**
 
-## Batch 01 — homepage + highest-priority public pages (10 assets)
+## Batch 01 — homepage + highest-priority public pages (10 assets) — ✅ LIVE
 
 | # | ID | Route | Section | Desktop render | Mobile render | **Source canvas (W×H)** | Crop | Focal point |
 |---|----|-------|---------|----------------|---------------|-------------------------|------|-------------|
@@ -45,7 +60,7 @@ Other conventions:
 | 9 | IMG-WP-001 | `/whitepaper` | Cover | 792 px · 21/9 | 358 px · 16/9 | **1600 × 686** (21/9) | Responsive | Title-safe center, low detail |
 | 10 | IMG-STORY-001 | `/story` | Timeline — Louisiana roots | 320 px · 3/2 | 334 px · 4/3 | **720 × 480** (3/2) | Responsive | Workbench center; warm→green light |
 
-## Batch 02 — remaining story timeline (3 assets)
+## Batch 02 — remaining story timeline (3 assets) — ⏳ NEEDED (placeholders live)
 
 | # | ID | Route | Section | Desktop render | Mobile render | **Source canvas (W×H)** | Crop | Focal point |
 |---|----|-------|---------|----------------|---------------|-------------------------|------|-------------|
