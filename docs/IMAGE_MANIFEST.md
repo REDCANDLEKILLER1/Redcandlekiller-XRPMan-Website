@@ -1,6 +1,6 @@
 # XRPMan Website — Image Production Manifest
 
-Status: **Batch 01 LIVE (10/10 wired).** Batch 02 (3 story thumbnails) pending.
+Status: **All 13 locked slots LIVE** — Batch 01 (10/10) + Batch 02 (3/3) wired.
 Production method: batches of 10 images.
 Delivery method: commit approved optimized assets to this repository so Claude can retrieve exact files by path.
 
@@ -13,6 +13,12 @@ Delivery method: commit approved optimized assets to this repository so Claude c
 
 > **Batch 01 asset integration (2026-07-06):** The 10 approved Batch 01
 > WebP assets are committed and wired. See **“Batch 01 delivered”** below.
+
+> **Batch 02 asset integration (2026-07-06):** The 3 remaining story-timeline
+> slots are now LIVE (sources B2-06 → STORY-004, B2-02 → STORY-009, B2-03 →
+> STORY-010). All 13 locked slots are wired. Details in
+> `docs/IMAGE_BATCH_01_LOCK.md` → “Batch 02 integration record”. Three pack
+> assets (B2-01 text/NEEDS_REVIEW, B2-04, B2-05) were not wired — see there.
 
 ## Batch 01 delivered (LIVE)
 
@@ -42,10 +48,10 @@ everything else is `loading="lazy"`; focal points applied via CSS
 layout changes; container aspect ratios unchanged so no CLS. **0 unused
 assets** — all 10 map to a locked slot.
 
-**Batch 02 needed** (still HUD placeholders): `IMG-STORY-004` (XRPMan launch),
-`IMG-STORY-009` (token → ecosystem), `IMG-STORY-010` (present-day identity) —
-all `/story` timeline thumbnails, source canvas **720 × 480 (3/2)**, responsive
-crop to 4/3 on mobile, centered subjects readable at ~320 px.
+**Batch 02 — now delivered (2026-07-06):** `IMG-STORY-004` (XRPMan launch ←
+B2-06), `IMG-STORY-009` (token → ecosystem ← B2-02), `IMG-STORY-010`
+(present-day identity ← B2-03) are wired and LIVE. No slots remain on the
+placeholder.
 
 ## Rules
 

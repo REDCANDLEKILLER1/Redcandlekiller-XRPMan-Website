@@ -18,11 +18,11 @@
 // adds value; NO one-image-per-card; no duplicate scenes; HTML text
 // over baked-in text; HUD/CSS decoration everywhere else.
 //
-// Batch 01 (10 slots) is LIVE: approved WebP committed under
-// /public/assets/images and wired via `src`. Batch 02 (3 story
-// thumbnails) is still PLANNED — those slots keep `src: null` and
-// render the HUD placeholder until approved art is committed.
-// PNG masters for Batch 01 are archived at assets/originals/batch-01.
+// Batch 01 (10 slots) and Batch 02 (3 story thumbnails) are both LIVE:
+// approved WebP committed under /public/assets/images and wired via
+// `src`. Every locked slot now renders real art; the HUD placeholder
+// only shows for an unknown/misconfigured id. PNG masters are archived
+// at assets/originals/batch-01 and assets/originals/batch-02.
 // ─────────────────────────────────────────────────────────────
 
 const IMG = "/assets/images";
@@ -288,8 +288,8 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     batch: 2,
     route: "/story",
     section: "timeline — XRPMan launch",
-    alt: "Symbolic XRPMan launch-era scene on the XRP Ledger",
-    focalPoint: "character emerging; center",
+    alt: "XRPMan striding forward through a vast green XRP Ledger network city at launch",
+    focalPoint: "character emerging on the right; keep figure in frame when cropped",
     desktop: { renderedWidth: 320, aspectRatio: "3/2" },
     mobile: { renderedWidth: 334, aspectRatio: "4/3" },
     sourceDimensions: { width: 720, height: 480 },
@@ -297,13 +297,17 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",
+    objectPosition: "72% 50%",
+    src: `${IMG}/IMG-STORY-004__xrpman-launch__720x480.webp`,
+    state: "LIVE",
+    note: "Batch 02 (source B2-06). Figure sits right-of-center; object-position keeps it framed on the 4/3 mobile crop.",
   }),
   def({
     id: "IMG-STORY-009",
     batch: 2,
     route: "/story",
     section: "timeline — from token to ecosystem",
-    alt: "Wallets, monitoring, comics, and music radiating from the XRPMan token",
+    alt: "XRPMan centered as wallets, monitoring, comics, music, and game tools radiate from the token core",
     focalPoint: "token core center; tools around",
     desktop: { renderedWidth: 320, aspectRatio: "3/2" },
     mobile: { renderedWidth: 334, aspectRatio: "4/3" },
@@ -312,14 +316,17 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",
+    src: `${IMG}/IMG-STORY-009__token-to-ecosystem__720x480.webp`,
+    state: "LIVE",
+    note: "Batch 02 (source B2-02). Centered composition; crops cleanly both ways.",
   }),
   def({
     id: "IMG-STORY-010",
     batch: 2,
     route: "/story",
     section: "timeline — present-day identity",
-    alt: "Present-day dual identity of RedCandleKiller and XRPMan",
-    focalPoint: "two-figure composition; balanced",
+    alt: "XRPMan as the present-day builder-creator in a workshop above the green XRP Ledger city",
+    focalPoint: "builder figure center-right; workshop with ledger city and comics",
     desktop: { renderedWidth: 320, aspectRatio: "3/2" },
     mobile: { renderedWidth: 334, aspectRatio: "4/3" },
     sourceDimensions: { width: 720, height: 480 },
@@ -327,6 +334,10 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     responsiveCrop: true,
     separateArt: false,
     aspectClass: "aspect-[4/3] sm:aspect-[3/2]",
+    objectPosition: "58% 50%",
+    src: `${IMG}/IMG-STORY-010__present-day-identity__720x480.webp`,
+    state: "LIVE",
+    note: "Batch 02 (source B2-03). Single builder-creator figure (not the earlier two-figure concept); object-position keeps it framed.",
   }),
 ];
 
