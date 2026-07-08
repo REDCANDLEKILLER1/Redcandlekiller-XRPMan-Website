@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "Media",
   description:
-    "The XRPMan creative universe — music, comics, NFTs, videos, games, and promo art.",
+    "The XRPMan creative universe — music, comics, NFTs, and videos.",
 };
 
 export default function MediaPage() {

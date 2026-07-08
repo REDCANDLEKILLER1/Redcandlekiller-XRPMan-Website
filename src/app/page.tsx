@@ -165,7 +165,7 @@ export default function HomePage() {
       <Section
         id="media"
         eyebrow="07 · Creative universe"
-        title="Comics. Music. Art. Games."
+        title="Comics. Music. NFTs. Videos."
         lead="The XRPMan creative universe is part of the identity, not a side project."
         className="border-t border-xr-line"
       >

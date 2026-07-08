@@ -31,16 +31,6 @@ export const mediaCategories: MediaCategory[] = [
     name: "Videos",
     summary: "Video content, clips, and promos.",
   },
-  {
-    id: "games",
-    name: "Games",
-    summary: "Interactive and game work in the XRPMan universe.",
-  },
-  {
-    id: "promo-art",
-    name: "Promo Art",
-    summary: "Cinematic promotional artwork.",
-  },
 ];
 
 export const mediaNote =
