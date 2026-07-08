@@ -13,6 +13,7 @@ export type AppCategory =
   | "Intelligence"
   | "Media"
   | "Tools"
+  | "Fun"
   | "CornMan";
 
 export interface AppEntry {
@@ -107,6 +108,16 @@ export const apps: AppEntry[] = [
     url: "https://skyfall-airdrop.vercel.app",
   },
   {
+    id: "coded",
+    name: "CODED",
+    category: "Fun",
+    status: "EXPERIMENT",
+    statusVerified: false,
+    summary:
+      "A playful “decoder” toy — drop in any text and its dramatic gematria engine always lands on 589. Just for fun; no financial meaning.",
+    url: "https://coded589.xyz",
+  },
+  {
     id: "corndex",
     name: "corndex.xyz",
     category: "CornMan",
@@ -127,5 +138,6 @@ export const appsCategoryOrder: AppCategory[] = [
   "Intelligence",
   "Media",
   "Tools",
+  "Fun",
   "CornMan",
 ];
