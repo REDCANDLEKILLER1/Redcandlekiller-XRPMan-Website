@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comicsSite, nftCollections, videosChannel } from "../media";
+import { comicsSite, musicTracks, nftCollections, videosChannel } from "../media";
 
 describe("nft collections", () => {
   it("uses unique ids", () => {
@@ -27,6 +27,22 @@ describe("comics site", () => {
     expect(comicsSite.url).toMatch(/^https:\/\/.+/);
     expect(comicsSite.label.length).toBeGreaterThan(0);
     expect(comicsSite.note.length).toBeGreaterThan(0);
+  });
+});
+
+describe("music tracks", () => {
+  it("uses unique ids", () => {
+    const ids = musicTracks.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("hosts each track under /assets/audio with a title, artist, and mime type", () => {
+    for (const t of musicTracks) {
+      expect(t.src, t.id).toMatch(/^\/assets\/audio\/.+/);
+      expect(t.title.length, t.id).toBeGreaterThan(0);
+      expect(t.artist.length, t.id).toBeGreaterThan(0);
+      expect(t.type, t.id).toMatch(/^audio\//);
+    }
   });
 });
 

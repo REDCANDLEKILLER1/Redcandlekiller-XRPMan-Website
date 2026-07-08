@@ -7,6 +7,7 @@ import {
   comicsSite,
   mediaCategories,
   mediaNote,
+  musicTracks,
   nftCollections,
   nftMarketplaceNote,
   videosChannel,
@@ -41,7 +42,23 @@ export default function MediaPage() {
               <h2 className="text-base font-bold text-xr-text">{cat.name}</h2>
               <p className="mt-2 text-sm text-xr-mist">{cat.summary}</p>
 
-              {cat.id === "nfts" ? (
+              {cat.id === "music" && musicTracks.length > 0 ? (
+                <ul className="mt-3 space-y-4">
+                  {musicTracks.map((t) => (
+                    <li key={t.id}>
+                      <p className="text-sm font-semibold text-xr-text">{t.title}</p>
+                      <p className="text-xs text-xr-dim">
+                        {t.artist}
+                        {t.features ? ` · feat. ${t.features}` : ""}
+                      </p>
+                      <audio controls preload="none" className="mt-2 w-full">
+                        <source src={t.src} type={t.type} />
+                        Your browser does not support the audio element.
+                      </audio>
+                    </li>
+                  ))}
+                </ul>
+              ) : cat.id === "nfts" ? (
                 <>
                   <ul className="mt-3 space-y-1.5">
                     {nftCollections.map((c) => (

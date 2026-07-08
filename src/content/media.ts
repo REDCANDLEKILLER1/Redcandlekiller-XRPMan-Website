@@ -148,3 +148,39 @@ export const videosChannel = {
   url: "https://www.youtube.com/@redcandlekiller",
   note: "Official YouTube channel.",
 } as const;
+
+// ─────────────────────────────────────────────────────────────
+// Music. First-party tracks hosted in /public/assets/audio and
+// played inline. Add tracks here as they are delivered; the
+// Music card renders a simple native-audio playlist.
+// ─────────────────────────────────────────────────────────────
+
+export interface MusicTrack {
+  id: string;
+  title: string;
+  artist: string;
+  /** Optional featured collaborators, rendered as "feat. …". */
+  features?: string;
+  /** Path under /public to the hosted audio file. */
+  src: string;
+  /** MIME type for the <source> element (m4a/AAC = audio/mp4). */
+  type: string;
+}
+
+export const musicTracks: MusicTrack[] = [
+  {
+    id: "fade-away",
+    title: "Fade Away",
+    artist: "RedCandleKiller",
+    src: "/assets/audio/fade-away.m4a",
+    type: "audio/mp4",
+  },
+  {
+    id: "ride-with-me",
+    title: "Ride with Me",
+    artist: "RedCandleKiller",
+    features: "Keta & Mr. Zamn",
+    src: "/assets/audio/ride-with-me.m4a",
+    type: "audio/mp4",
+  },
+];
