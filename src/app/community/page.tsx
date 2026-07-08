@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/Card";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Section } from "@/components/ui/Section";
 import {
   communityChannels,
@@ -26,9 +27,22 @@ export default function CommunityPage() {
             <Card key={channel.id} hud>
               <h2 className="text-base font-bold text-xr-text">{channel.name}</h2>
               <p className="mt-2 text-sm text-xr-mist">{channel.summary}</p>
-              <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
-                Official link pending verification
-              </p>
+              {channel.url ? (
+                <div className="mt-4 flex flex-wrap items-baseline gap-x-2">
+                  <ExternalLink href={channel.url} className="text-sm font-semibold">
+                    {channel.name === "Telegram" ? "Join on Telegram" : `Open ${channel.name}`}
+                  </ExternalLink>
+                  {channel.handle && (
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                      {channel.handle}
+                    </span>
+                  )}
+                </div>
+              ) : (
+                <p className="mt-4 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                  Official link pending verification
+                </p>
+              )}
             </Card>
           ))}
         </div>

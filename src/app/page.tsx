@@ -4,6 +4,7 @@ import { MediaSlot } from "@/components/media/MediaSlot";
 import { BuyRoutesBlock } from "@/components/token/BuyRoutesBlock";
 import { TokenIdentityBlock } from "@/components/token/TokenIdentityBlock";
 import { Card } from "@/components/ui/Card";
+import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Section } from "@/components/ui/Section";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { apps } from "@/content/apps";
@@ -249,9 +250,17 @@ export default function HomePage() {
             <Card key={channel.id}>
               <h3 className="text-sm font-bold text-xr-text">{channel.name}</h3>
               <p className="mt-2 text-xs text-xr-mist">{channel.summary}</p>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
-                Link pending verification
-              </p>
+              {channel.url ? (
+                <div className="mt-3">
+                  <ExternalLink href={channel.url} className="text-xs font-semibold">
+                    {channel.name === "Telegram" ? "Join on Telegram" : `Open ${channel.name}`}
+                  </ExternalLink>
+                </div>
+              ) : (
+                <p className="mt-3 font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                  Link pending verification
+                </p>
+              )}
             </Card>
           ))}
         </div>

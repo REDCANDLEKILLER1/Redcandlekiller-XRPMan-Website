@@ -9,6 +9,8 @@ export interface CommunityChannel {
   id: string;
   name: string;
   summary: string;
+  /** Public handle to display, e.g. "@redcandlekiller". */
+  handle?: string;
   /** Null until the exact official URL is confirmed by the owner. */
   url: string | null;
 }
@@ -18,13 +20,14 @@ export const communityChannels: CommunityChannel[] = [
     id: "x",
     name: "X",
     summary: "Official X presence for XRPMan / RedCandleKiller.",
-    url: null,
+    handle: "@redcandlekiller",
+    url: "https://x.com/redcandlekiller",
   },
   {
     id: "telegram",
     name: "Telegram",
-    summary: "Official Telegram community.",
-    url: null,
+    summary: "Join the official XRPMan Telegram community.",
+    url: "https://t.me/+z3Z18EnHe2pjYTIx",
   },
   {
     id: "shows",
@@ -46,4 +49,4 @@ export const communityTouchpoints: { title: string; body: string }[] = [
 ];
 
 export const communityNote =
-  "Exact official links are pending owner confirmation and will be published on the transparency page once verified. Beware of impersonators." as const;
+  "These are the official XRPMan / RedCandleKiller channels. Always confirm you are in the official channels before trusting a link or a DM — impersonators exist." as const;
