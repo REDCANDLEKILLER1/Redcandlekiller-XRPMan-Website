@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collaborations, communityChannels } from "../community";
+import { communityChannels, partners } from "../community";
 
 describe("community channels", () => {
   it("uses unique ids", () => {
@@ -21,11 +21,11 @@ describe("community channels", () => {
   });
 });
 
-describe("collaborations", () => {
+describe("partners", () => {
   it("uses unique ids, https urls, and a hosted logo", () => {
-    const ids = collaborations.map((c) => c.id);
+    const ids = partners.map((c) => c.id);
     expect(new Set(ids).size).toBe(ids.length);
-    for (const c of collaborations) {
+    for (const c of partners) {
       expect(c.url, c.id).toMatch(/^https:\/\/.+/);
       expect(c.logo, c.id).toMatch(/^\/assets\/images\/.+\.webp$/);
       expect(c.description.length, c.id).toBeGreaterThan(0);

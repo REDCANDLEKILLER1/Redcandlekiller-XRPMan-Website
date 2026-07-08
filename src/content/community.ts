@@ -38,12 +38,14 @@ export const communityChannels: CommunityChannel[] = [
 ];
 
 // ─────────────────────────────────────────────────────────────
-// Collaborations. Independent XRPL projects RedCandleKiller
-// develops for — separate teams and tokens, NOT XRPMan and NOT a
-// formal XRPMan partnership. Logos used with the projects' identity.
+// Partnerships. RedCandleKiller's direct, formal partnerships on the
+// XRP Ledger (dev of XMEME; on paper with TruFi DAO). These are the
+// only two direct partnerships listed — the broader "building for"
+// work is deliberately kept out. Separate teams and tokens from
+// $XRPMAN. Logos used with each project's own identity.
 // ─────────────────────────────────────────────────────────────
 
-export interface Collaboration {
+export interface Partner {
   id: string;
   name: string;
   /** Path under /public to the project logo. */
@@ -53,13 +55,13 @@ export interface Collaboration {
   handle?: string;
 }
 
-export const collaborations: Collaboration[] = [
+export const partners: Partner[] = [
   {
     id: "xmeme",
     name: "XMEME",
     logo: "/assets/images/COLLAB-XMEME__logo__512x512.webp",
     description:
-      "$XMEME — an OG, community-owned XRPL meme coin built on the XRP Ledger. RedCandleKiller contributes as a developer.",
+      "$XMEME — an OG, community-owned XRPL meme coin built on the XRP Ledger. RedCandleKiller is the developer; Stone (@Stone_XRPL) is the owner.",
     url: "https://xmemecoinxrpl.com",
     handle: "@xmemecoinxrpl",
   },
@@ -68,14 +70,14 @@ export const collaborations: Collaboration[] = [
     name: "TruFi DAO",
     logo: "/assets/images/COLLAB-TRUFI__logo__512x512.webp",
     description:
-      "TruFi DAO — a public trust engine and intake system, the “Gateway to Web3.” RedCandleKiller contributes as a developer.",
+      "TruFi DAO — a public trust engine and intake system, the “Gateway to Web3.” RedCandleKiller is a formal partner.",
     url: "https://trufidao.com",
     handle: "@TruFiDAO",
   },
 ];
 
-export const collaborationsNote =
-  "Independent XRPL projects RedCandleKiller develops for. Separate teams and tokens — not XRPMan, and not presented as a formal XRPMan partnership." as const;
+export const partnersNote =
+  "RedCandleKiller's direct, formal partnerships on the XRP Ledger. These are separate teams and tokens from $XRPMAN — verify each project's own identity." as const;
 
 export const communityTouchpoints: { title: string; body: string }[] = [
   {

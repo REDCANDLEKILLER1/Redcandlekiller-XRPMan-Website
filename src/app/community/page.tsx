@@ -4,11 +4,11 @@ import { Card } from "@/components/ui/Card";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Section } from "@/components/ui/Section";
 import {
-  collaborations,
-  collaborationsNote,
   communityChannels,
   communityNote,
   communityTouchpoints,
+  partners,
+  partnersNote,
 } from "@/content/community";
 
 export const metadata: Metadata = {
@@ -52,13 +52,13 @@ export default function CommunityPage() {
       </Section>
 
       <Section
-        eyebrow="Collaborations"
-        title="Projects RedCandleKiller builds for"
-        lead={collaborationsNote}
+        eyebrow="Partnerships"
+        title="Direct partnerships"
+        lead={partnersNote}
         className="border-t border-xr-line"
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {collaborations.map((c) => (
+          {partners.map((c) => (
             <Card key={c.id} hud>
               <div className="flex items-start gap-4">
                 <Image
