@@ -135,3 +135,15 @@ export const nftCollections: NftCollection[] = [
 
 export const nftMarketplaceNote =
   "These collections are listed on independent third-party XRPL marketplaces not operated by XRPMan (see each collection's marketplace above). Confirm the collection before buying." as const;
+
+// ─────────────────────────────────────────────────────────────
+// Comics. Unlike the NFT marketplaces, the comics site is
+// first-party — operated within the XRPMan / RedCandleKiller
+// ecosystem — so it links directly with no third-party caveat.
+// ─────────────────────────────────────────────────────────────
+
+export const comicsSite = {
+  label: "RedCandleKiller Comics",
+  url: "https://redcandlekillercomics.xyz",
+  note: "First-party comics site operated within the XRPMan ecosystem.",
+} as const;
