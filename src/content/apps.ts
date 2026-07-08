@@ -60,15 +60,6 @@ export const apps: AppEntry[] = [
     url: "https://shadowwatch.xyz",
   },
   {
-    id: "multiwallet",
-    name: "XRPMan Wallet / Multiwallet",
-    category: "Wallet",
-    status: "ACTIVE BUILD",
-    statusVerified: false,
-    summary:
-      "Multiwallet access and watch-only views. No custody or signing claims until verified.",
-  },
-  {
     id: "nft-player",
     name: "XRPMAN Deck",
     category: "Media",
