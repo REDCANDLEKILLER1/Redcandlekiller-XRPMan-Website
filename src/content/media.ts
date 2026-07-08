@@ -95,7 +95,43 @@ export const nftCollections: NftCollection[] = [
       "The first XRPMan villain collection — The Rugger, The Jeeter, Arbitrage, The Red Candle King, and Gensler.",
     official: true,
   },
+  {
+    id: "three-legends-boo",
+    name: "Three Legends — Boo Edition",
+    url: "https://ladycafe.io/collection/three-legends-boo-044d875b",
+    marketplace: "ladycafe.io",
+    description:
+      "A collectible music NFT with RedCandleKiller, Mr. Zamn, and Boo — the ghost side of the Three Legends drop.",
+    official: true,
+  },
+  {
+    id: "three-legends-spiffy",
+    name: "Three Legends — Spiffy Edition",
+    url: "https://imcollectibles.io/collections/3-legends-redcandlekiller-mrzamn-spiffy-edition-777/",
+    marketplace: "imcollectibles.io",
+    description:
+      "A collectible music NFT with RedCandleKiller, Mr. Zamn, and Spiffy — the West Coast side of the Three Legends drop.",
+    official: true,
+  },
+  {
+    id: "xrpman-born-in-the-swamp",
+    name: "XRPMan: Born in the Swamp",
+    url: "https://xrp.cafe/collection/xrpman-born-in-the-swamp",
+    marketplace: "xrp.cafe",
+    description:
+      "A music NFT — an original song written, produced, and performed by RedCandleKiller.",
+    official: true,
+  },
+  {
+    id: "xrpl-after-dark",
+    name: "XRPL After Dark",
+    url: "https://xrp.cafe/collection/xrpman-and-mr-zamn-presentxrpl-after-dark",
+    marketplace: "xrp.cafe",
+    description:
+      "A collaboration music NFT by RedCandleKiller featuring Mr. Zamn.",
+    official: true,
+  },
 ];
 
 export const nftMarketplaceNote =
-  "Listed on xrp.cafe, an independent third-party XRPL marketplace not operated by XRPMan. Confirm the collection before buying." as const;
+  "These collections are listed on independent third-party XRPL marketplaces not operated by XRPMan (see each collection's marketplace above). Confirm the collection before buying." as const;
