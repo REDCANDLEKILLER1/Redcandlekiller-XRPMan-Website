@@ -34,22 +34,53 @@ export const buyRoutes: BuyRoute[] = [
       "First-party XRPL DEX interface operated within the XRPMan ecosystem.",
     verified: true,
   },
-  // Third-party XRPL market interfaces will be added here only after
-  // explicit verification per the master plan. Do not add unverified
-  // routes during Phase 0.
+  // ── Third-party routes — independent platforms, NOT operated by
+  // XRPMan. Each links to the token by the verified issuer + currency
+  // hex. Always confirm the token identity before trading.
+  {
+    id: "xrpl-to",
+    name: "XRPL.to",
+    url: "https://xrpl.to/token/rpCB8upQziQR6P5YbHnZZAqqTMePQ8pCTR-245852504D414E00000000000000000000000000",
+    party: "THIRD_PARTY",
+    description: "Third-party XRPL token explorer and trading interface.",
+    verified: true,
+  },
+  {
+    id: "first-ledger",
+    name: "First Ledger",
+    url: "https://firstledger.net/token-v2/rpCB8upQziQR6P5YbHnZZAqqTMePQ8pCTR/245852504D414E00000000000000000000000000",
+    party: "THIRD_PARTY",
+    description: "Third-party XRPL token launchpad and trading platform.",
+    verified: true,
+  },
+  {
+    id: "xpmarket",
+    name: "XPMarket",
+    url: "https://xpmarket.com/dex/%24XRPMAN-rpCB8upQziQR6P5YbHnZZAqqTMePQ8pCTR/XRP",
+    party: "THIRD_PARTY",
+    description: "Third-party XRPL DEX and token analytics.",
+    verified: true,
+  },
+  {
+    id: "dexscreener",
+    name: "Dexscreener",
+    url: "https://dexscreener.com/xrpl/245852504D414E00000000000000000000000000.rpCB8upQziQR6P5YbHnZZAqqTMePQ8pCTR",
+    party: "THIRD_PARTY",
+    description: "Third-party DEX charts and market analytics.",
+    verified: true,
+  },
 ];
 
 export const buyRouteNotes = {
   firstParty:
     "Operated by the XRPMan / RedCandleKiller ecosystem. Always confirm the exact domain before connecting a wallet.",
   thirdParty:
-    "Independent platforms not operated by XRPMan. Verified third-party routes will be listed here after review — none are published yet.",
+    "Independent platforms not operated by XRPMan. They list $XRPMAN by its issuer and currency hex — always confirm the exact token identity before trading.",
   verifyIdentity:
     "Before buying, verify the token against the exact issuer address and currency hex shown on this site. Impersonation tokens exist on every ledger.",
 } as const;
 
-// Clarifications about domains that are NOT trading terminals, to
-// prevent stale links from being treated as official buy routes.
-export const buyRouteClarifications: string[] = [
-  "RedCandleKiller.xyz is not a token terminal. That domain has changed and is no longer the trading interface — use the first-party terminals above.",
-] as const;
+// Clarifications about domains that are NOT trading terminals. Empty by
+// default — add an entry only when a stale/lookalike domain needs to be
+// explicitly called out.
+export const buyRouteClarifications: string[] = [];
