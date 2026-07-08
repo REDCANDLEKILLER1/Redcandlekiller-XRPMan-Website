@@ -58,7 +58,7 @@ export const storyTimeline: StoryEra[] = [
     id: "evolution",
     marker: "Build",
     title: "From token to ecosystem",
-    body: "What began as a single token grew into a wider effort: trading terminals, wallet and multiwallet work, transaction monitoring, an NFT player, comics, music, game work, and smaller tools. Each piece is treated as its own product with its own honest status — not folded into one vague promise.",
+    body: "What began as a single token grew into a wider effort: trading terminals, transaction monitoring, an NFT player, comics, music, game work, and smaller tools. Each piece is treated as its own product with its own honest status — not folded into one vague promise.",
     sourceStatus: "OWNER_CONFIRMED",
     imageId: "IMG-STORY-009",
   },
