@@ -12,6 +12,7 @@ export type AppCategory =
   | "Wallet"
   | "Intelligence"
   | "Media"
+  | "Tools"
   | "CornMan";
 
 export interface AppEntry {
@@ -96,6 +97,16 @@ export const apps: AppEntry[] = [
     url: "https://redcandlekillercomics.xyz",
   },
   {
+    id: "skyfall",
+    name: "XRPMan Skyfall",
+    category: "Tools",
+    status: "ACTIVE BUILD",
+    statusVerified: false,
+    summary:
+      "A free XRPL token airdrop tool — batch-distribute your own XRPL token to many wallets. Handy for creators and developers running their own drops.",
+    url: "https://skyfall-airdrop.vercel.app",
+  },
+  {
     id: "corndex",
     name: "corndex.xyz",
     category: "CornMan",
@@ -115,5 +126,6 @@ export const appsCategoryOrder: AppCategory[] = [
   "Wallet",
   "Intelligence",
   "Media",
+  "Tools",
   "CornMan",
 ];
