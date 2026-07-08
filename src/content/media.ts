@@ -228,4 +228,12 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/3-legends-boo.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "3-legends-spiffy",
+    title: "3 Legends (Spiffy Edition)",
+    artist: "RedCandleKiller & Mr. Zamn",
+    features: "Spiffy",
+    src: "/assets/audio/3-legends-spiffy.m4a",
+    type: "audio/mp4",
+  },
 ];
