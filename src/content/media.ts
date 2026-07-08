@@ -183,4 +183,11 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/ride-with-me.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "born-in-the-swamp",
+    title: "Born in the Swamp",
+    artist: "RedCandleKiller",
+    src: "/assets/audio/born-in-the-swamp.m4a",
+    type: "audio/mp4",
+  },
 ];
