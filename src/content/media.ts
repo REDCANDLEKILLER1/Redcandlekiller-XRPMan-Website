@@ -147,3 +147,14 @@ export const comicsSite = {
   url: "https://redcandlekillercomics.xyz",
   note: "First-party comics site operated within the XRPMan ecosystem.",
 } as const;
+
+// ─────────────────────────────────────────────────────────────
+// Videos. The official channel lives on YouTube (a third-party
+// platform). Canonical channel URL only — no share-tracking params.
+// ─────────────────────────────────────────────────────────────
+
+export const videosChannel = {
+  label: "RedCandleKiller on YouTube",
+  url: "https://www.youtube.com/@redcandlekiller",
+  note: "Official YouTube channel.",
+} as const;

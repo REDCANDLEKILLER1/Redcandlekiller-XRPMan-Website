@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comicsSite, nftCollections } from "../media";
+import { comicsSite, nftCollections, videosChannel } from "../media";
 
 describe("nft collections", () => {
   it("uses unique ids", () => {
@@ -27,5 +27,18 @@ describe("comics site", () => {
     expect(comicsSite.url).toMatch(/^https:\/\/.+/);
     expect(comicsSite.label.length).toBeGreaterThan(0);
     expect(comicsSite.note.length).toBeGreaterThan(0);
+  });
+});
+
+describe("videos channel", () => {
+  it("links out over https with a label and note", () => {
+    expect(videosChannel.url).toMatch(/^https:\/\/.+/);
+    expect(videosChannel.label.length).toBeGreaterThan(0);
+    expect(videosChannel.note.length).toBeGreaterThan(0);
+  });
+
+  it("uses the clean channel url with no share-tracking params", () => {
+    expect(videosChannel.url).not.toContain("?si=");
+    expect(videosChannel.url).not.toContain("&si=");
   });
 });
