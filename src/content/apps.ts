@@ -68,11 +68,12 @@ export const apps: AppEntry[] = [
   },
   {
     id: "nft-player",
-    name: "NFT Player",
+    name: "XRPMAN Deck",
     category: "Media",
-    status: "EXPERIMENT",
+    status: "ACTIVE BUILD",
     statusVerified: false,
-    summary: "NFT media viewing and playback experiments.",
+    summary:
+      "XRPL NFT media player — play your on-chain and local music, images, and video. Visualizers, screensavers, a 16-band auto-EQ, and a free NFT for connecting.",
     url: "https://xrplnftplayer.xyz",
   },
   {
