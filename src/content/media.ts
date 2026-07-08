@@ -220,4 +220,12 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/king-of-the-ledger.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "3-legends-boo",
+    title: "3 Legends (Boo Edition)",
+    artist: "RedCandleKiller & Mr. Zamn",
+    features: "Boo",
+    src: "/assets/audio/3-legends-boo.m4a",
+    type: "audio/mp4",
+  },
 ];
