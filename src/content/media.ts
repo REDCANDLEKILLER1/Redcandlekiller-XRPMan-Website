@@ -190,4 +190,20 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/born-in-the-swamp.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "friday-night-fiesta",
+    title: "Friday Night Fiesta",
+    artist: "RedCandleKiller",
+    features: "Mr. Zamn & Keda, guest Joseph",
+    src: "/assets/audio/friday-night-fiesta.m4a",
+    type: "audio/mp4",
+  },
+  {
+    id: "xrpl-after-dark",
+    title: "XRPL After Dark",
+    artist: "RedCandleKiller",
+    features: "Mr. Zamn",
+    src: "/assets/audio/xrpl-after-dark.m4a",
+    type: "audio/mp4",
+  },
 ];
