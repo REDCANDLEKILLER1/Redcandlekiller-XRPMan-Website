@@ -23,6 +23,15 @@
 // `src`. Every locked slot now renders real art; the HUD placeholder
 // only shows for an unknown/misconfigured id. PNG masters are archived
 // at assets/originals/batch-01 and assets/originals/batch-02.
+//
+// EXCEPTION — the homepage primary hero is a dedicated full-bleed
+// branded asset (IMG-HOME-HERO,
+// /assets/images/IMG-HOME-HERO__xrpman-redcandlekiller__1717x916.webp,
+// PNG master at assets/originals/hero). Unlike the aspect-locked slots
+// below it carries its own baked XRPMAN / RedCandleKiller branding, so
+// it is rendered directly in src/app/page.tsx (with an sr-only <h1> for
+// accessibility) rather than through a MediaSlot. The former hero slots
+// IMG-HOME-001/002 are retained but superseded on the homepage.
 // ─────────────────────────────────────────────────────────────
 
 const IMG = "/assets/images";
@@ -119,7 +128,7 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     objectPosition: "72% 50%",
     src: `${IMG}/IMG-HOME-001__homepage-desktop-hero__1280x720.webp`,
     state: "LIVE",
-    note: "Desktop hero only (hidden below sm). Pairs with IMG-HOME-002.",
+    note: "SUPERSEDED on the homepage by the full-bleed branded hero (IMG-HOME-HERO, rendered directly in src/app/page.tsx). Asset retained for reference/reuse.",
   }),
   def({
     id: "IMG-HOME-002",
@@ -138,7 +147,7 @@ const LOCKED_SLOTS: ImageSlotDef[] = [
     objectPosition: "78% 45%",
     src: `${IMG}/IMG-HOME-002__homepage-mobile-hero__720x900.webp`,
     state: "LIVE",
-    note: "Mobile hero only (shown below sm, capped at 320px). Pairs with IMG-HOME-001.",
+    note: "SUPERSEDED on the homepage by the full-bleed branded hero (IMG-HOME-HERO). The new hero is one responsive image at every breakpoint, so this mobile variant is no longer rendered. Asset retained for reference/reuse.",
   }),
   def({
     id: "IMG-HOME-005",
