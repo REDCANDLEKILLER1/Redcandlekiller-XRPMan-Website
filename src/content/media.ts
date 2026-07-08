@@ -206,4 +206,11 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/xrpl-after-dark.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "shadowwatch-report",
+    title: "ShadowWatch Report",
+    artist: "RedCandleKiller",
+    src: "/assets/audio/shadowwatch-report.m4a",
+    type: "audio/mp4",
+  },
 ];
