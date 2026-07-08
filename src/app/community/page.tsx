@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Card } from "@/components/ui/Card";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Section } from "@/components/ui/Section";
 import {
+  collaborations,
+  collaborationsNote,
   communityChannels,
   communityNote,
   communityTouchpoints,
@@ -43,6 +46,43 @@ export default function CommunityPage() {
                   Official link pending verification
                 </p>
               )}
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Collaborations"
+        title="Projects RedCandleKiller builds for"
+        lead={collaborationsNote}
+        className="border-t border-xr-line"
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          {collaborations.map((c) => (
+            <Card key={c.id} hud>
+              <div className="flex items-start gap-4">
+                <Image
+                  src={c.logo}
+                  alt={`${c.name} logo`}
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 shrink-0 rounded-full"
+                />
+                <div>
+                  <h2 className="text-base font-bold text-xr-text">{c.name}</h2>
+                  <p className="mt-1 text-sm text-xr-mist">{c.description}</p>
+                  <div className="mt-3 flex flex-wrap items-baseline gap-x-2">
+                    <ExternalLink href={c.url} className="text-sm font-semibold">
+                      Visit {c.name}
+                    </ExternalLink>
+                    {c.handle && (
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-xr-dim">
+                        {c.handle}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
             </Card>
           ))}
         </div>

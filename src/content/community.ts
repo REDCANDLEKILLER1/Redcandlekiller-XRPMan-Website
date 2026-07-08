@@ -37,6 +37,46 @@ export const communityChannels: CommunityChannel[] = [
   },
 ];
 
+// ─────────────────────────────────────────────────────────────
+// Collaborations. Independent XRPL projects RedCandleKiller
+// develops for — separate teams and tokens, NOT XRPMan and NOT a
+// formal XRPMan partnership. Logos used with the projects' identity.
+// ─────────────────────────────────────────────────────────────
+
+export interface Collaboration {
+  id: string;
+  name: string;
+  /** Path under /public to the project logo. */
+  logo: string;
+  description: string;
+  url: string;
+  handle?: string;
+}
+
+export const collaborations: Collaboration[] = [
+  {
+    id: "xmeme",
+    name: "XMEME",
+    logo: "/assets/images/COLLAB-XMEME__logo__512x512.webp",
+    description:
+      "$XMEME — an OG, community-owned XRPL meme coin built on the XRP Ledger. RedCandleKiller contributes as a developer.",
+    url: "https://xmemecoinxrpl.com",
+    handle: "@xmemecoinxrpl",
+  },
+  {
+    id: "trufi",
+    name: "TruFi DAO",
+    logo: "/assets/images/COLLAB-TRUFI__logo__512x512.webp",
+    description:
+      "TruFi DAO — a public trust engine and intake system, the “Gateway to Web3.” RedCandleKiller contributes as a developer.",
+    url: "https://trufidao.com",
+    handle: "@TruFiDAO",
+  },
+];
+
+export const collaborationsNote =
+  "Independent XRPL projects RedCandleKiller develops for. Separate teams and tokens — not XRPMan, and not presented as a formal XRPMan partnership." as const;
+
 export const communityTouchpoints: { title: string; body: string }[] = [
   {
     title: "Collaborators & creators",
