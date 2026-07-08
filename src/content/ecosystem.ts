@@ -57,15 +57,6 @@ export const ecosystem: EcosystemEntry[] = [
       "Wallet monitoring and transaction-intelligence work for the XRP Ledger. Capabilities are described only as verified, and planned features are kept separate from current ones.",
   },
   {
-    id: "multiwallet",
-    name: "XRPMan Wallet / Multiwallet",
-    category: "Wallet",
-    status: "ACTIVE BUILD",
-    statusVerified: false,
-    summary:
-      "Multiwallet access and watch-only tooling. No custody, signing, or live-mainnet claims until verified.",
-  },
-  {
     id: "nft-player",
     name: "NFT Player",
     category: "Creative",
@@ -89,15 +80,6 @@ export const ecosystem: EcosystemEntry[] = [
     status: "ACTIVE BUILD",
     statusVerified: false,
     summary: "Original music and media releases tied to the XRPMan universe.",
-  },
-  {
-    id: "striker",
-    name: "Striker",
-    category: "Market",
-    status: "EXPERIMENT",
-    statusVerified: false,
-    summary:
-      "A separately governed trading / arbitrage system. Automated-trading, signing, and mainnet-execution claims stay strictly aligned to actual state.",
   },
   {
     id: "coded",

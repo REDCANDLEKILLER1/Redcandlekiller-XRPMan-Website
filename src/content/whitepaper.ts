@@ -175,7 +175,7 @@ export const whitepaper: WhitepaperDocument = {
           heading: "Honest status for everything",
           sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
-            "Each system carries one status: LIVE, BETA, TESTNET, ACTIVE BUILD, EXPERIMENT, FUTURE OPTION, or ARCHIVED. Current work spans market terminals (dexrpl.xyz, xrpldex.xyz), wallet/multiwallet tooling, ShadowWatch monitoring, an NFT player, comics, music, Striker, and CODED game work.",
+            "Each system carries one status: LIVE, BETA, TESTNET, ACTIVE BUILD, EXPERIMENT, FUTURE OPTION, or ARCHIVED. Current work spans market terminals (dexrpl.xyz, xrpldex.xyz), ShadowWatch monitoring, an NFT player, comics, music, and CODED game work.",
             "Statuses stay conservative until deployment state is confirmed, and planned capabilities are always kept separate from current ones.",
           ],
         },
@@ -239,27 +239,8 @@ export const whitepaper: WhitepaperDocument = {
       ],
     },
     {
-      id: "wallet-layer",
-      number: 9,
-      summarySourceStatus: "OWNER_CONFIRMED",
-      title: "Wallet and Access Layer",
-      label: "IN BUILD",
-      summary:
-        "Multiwallet access and watch-only views. No custody or signing claims unless verified.",
-      sections: [
-        {
-          id: "wl-scope",
-          heading: "Scope and safety",
-          sourceStatus: "OWNER_CONFIRMED",
-          paragraphs: [
-            "Possible directions include multiwallet access, watch-only views, and safe network separation. No custody, signing, or live-mainnet capability is claimed unless verified.",
-          ],
-        },
-      ],
-    },
-    {
       id: "market-tooling",
-      number: 10,
+      number: 9,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Trading and Market Tooling Layer",
       label: "IN BUILD",
@@ -271,14 +252,14 @@ export const whitepaper: WhitepaperDocument = {
           heading: "First-party terminals",
           sourceStatus: "OWNER_CONFIRMED",
           paragraphs: [
-            "dexrpl.xyz and xrpldex.xyz are the first-party market interfaces. Striker is a separately governed trading / arbitrage system. Automated-trading, signing, and mainnet-execution claims stay strictly aligned to actual state.",
+            "dexrpl.xyz and xrpldex.xyz are the first-party market interfaces. Automated-trading, signing, and mainnet-execution claims stay strictly aligned to actual state.",
           ],
         },
       ],
     },
     {
       id: "community-layer",
-      number: 11,
+      number: 10,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Community Layer",
       label: "CURRENT",
@@ -296,7 +277,7 @@ export const whitepaper: WhitepaperDocument = {
     },
     {
       id: "economic-model",
-      number: 12,
+      number: 11,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Economic Model",
       label: "FUTURE DIRECTION",
@@ -306,7 +287,7 @@ export const whitepaper: WhitepaperDocument = {
     },
     {
       id: "roadmap",
-      number: 13,
+      number: 12,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Roadmap",
       label: "FUTURE DIRECTION",
@@ -316,7 +297,7 @@ export const whitepaper: WhitepaperDocument = {
     },
     {
       id: "risk",
-      number: 14,
+      number: 13,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Risk and Limitations",
       label: "CURRENT",
@@ -335,7 +316,7 @@ export const whitepaper: WhitepaperDocument = {
     },
     {
       id: "governance",
-      number: 15,
+      number: 14,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Governance and Decision-Making",
       label: "CURRENT",
@@ -353,7 +334,7 @@ export const whitepaper: WhitepaperDocument = {
     },
     {
       id: "closing-thesis",
-      number: 16,
+      number: 15,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Closing Thesis",
       label: "CURRENT",
