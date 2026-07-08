@@ -213,4 +213,11 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/shadowwatch-report.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "king-of-the-ledger",
+    title: "King of the Ledger",
+    artist: "RedCandleKiller",
+    src: "/assets/audio/king-of-the-ledger.m4a",
+    type: "audio/mp4",
+  },
 ];
