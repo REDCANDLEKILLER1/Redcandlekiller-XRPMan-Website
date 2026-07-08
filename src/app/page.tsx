@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MediaSlot } from "@/components/media/MediaSlot";
 import { BuyRoutesBlock } from "@/components/token/BuyRoutesBlock";
@@ -20,36 +21,35 @@ import { whitepaper } from "@/content/whitepaper";
 export default function HomePage() {
   return (
     <>
-      {/* 1 — Cinematic hero */}
+      {/* 1 — Cinematic branded hero (artwork carries the identity) */}
       <section className="relative overflow-hidden border-b border-xr-line">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-hud-grid bg-grid" />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-green-fade" />
-        <div className="container-site relative grid gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="hud-label mb-4">Official site · XRP Ledger</p>
-            <h1 className="text-4xl font-black tracking-tight text-xr-text sm:text-5xl">
-              {site.name}
-              <span className="mt-2 block text-lg font-semibold text-xr-green sm:text-xl">
-                {site.tagline}
-              </span>
-            </h1>
-            <p className="mt-5 max-w-xl text-base text-xr-mist">{site.mission}</p>
-            <p className="mt-3 max-w-xl text-sm text-xr-dim">
-              XRPMan by {site.creator} — a builder-led ecosystem of tools,
-              creative IP, and community on the XRP Ledger.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={site.primaryCta.href} className="btn-primary">
-                {site.primaryCta.label}
-              </Link>
-              <Link href={site.secondaryCta.href} className="btn-secondary">
-                {site.secondaryCta.label}
-              </Link>
-            </div>
-          </div>
-          <div>
-            <MediaSlot id="IMG-HOME-001" priority className="hidden sm:block" />
-            <MediaSlot id="IMG-HOME-002" priority className="mx-auto max-w-xs sm:hidden" />
+        {/* The hero artwork carries the XRPMAN / RedCandleKiller branding;
+            this heading keeps the page accessible and indexable. */}
+        <h1 className="sr-only">
+          {site.name} — {site.tagline} {site.name} by {site.creator}, a
+          builder-led ecosystem on the XRP Ledger.
+        </h1>
+        <Image
+          src="/assets/images/IMG-HOME-HERO__xrpman-redcandlekiller__1717x916.webp"
+          alt="XRPMan, a neon-green armored hero, stands over a black XRP Ledger city beneath large XRPMAN and RedCandleKiller lettering and a glowing XRP Ledger coin."
+          width={1717}
+          height={916}
+          priority
+          sizes="100vw"
+          className="relative w-full h-auto"
+        />
+        <div className="container-site relative py-8 sm:py-10">
+          <p className="hud-label mb-4">Official site · XRP Ledger</p>
+          <p className="max-w-2xl text-base text-xr-mist">{site.mission}</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href={site.primaryCta.href} className="btn-primary">
+              {site.primaryCta.label}
+            </Link>
+            <Link href={site.secondaryCta.href} className="btn-secondary">
+              {site.secondaryCta.label}
+            </Link>
           </div>
         </div>
       </section>
