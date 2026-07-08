@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MediaSlot } from "@/components/media/MediaSlot";
+import { MusicPlayer } from "@/components/media/MusicPlayer";
 import { Card } from "@/components/ui/Card";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Section } from "@/components/ui/Section";
@@ -43,21 +44,7 @@ export default function MediaPage() {
               <p className="mt-2 text-sm text-xr-mist">{cat.summary}</p>
 
               {cat.id === "music" && musicTracks.length > 0 ? (
-                <ul className="mt-3 space-y-4">
-                  {musicTracks.map((t) => (
-                    <li key={t.id}>
-                      <p className="text-sm font-semibold text-xr-text">{t.title}</p>
-                      <p className="text-xs text-xr-dim">
-                        {t.artist}
-                        {t.features ? ` · feat. ${t.features}` : ""}
-                      </p>
-                      <audio controls preload="none" className="mt-2 w-full">
-                        <source src={t.src} type={t.type} />
-                        Your browser does not support the audio element.
-                      </audio>
-                    </li>
-                  ))}
-                </ul>
+                <MusicPlayer tracks={musicTracks} />
               ) : cat.id === "nfts" ? (
                 <>
                   <ul className="mt-3 space-y-1.5">
