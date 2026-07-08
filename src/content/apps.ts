@@ -7,7 +7,12 @@ import type { ProjectStatus } from "@/lib/status";
 // text + status, not decorative imagery.
 // ─────────────────────────────────────────────────────────────
 
-export type AppCategory = "Market" | "Wallet" | "Intelligence" | "Media";
+export type AppCategory =
+  | "Market"
+  | "Wallet"
+  | "Intelligence"
+  | "Media"
+  | "CornMan";
 
 export interface AppEntry {
   id: string;
@@ -50,6 +55,7 @@ export const apps: AppEntry[] = [
     statusVerified: false,
     summary:
       "XRPL wallet monitoring and transaction intelligence. Verified capabilities only.",
+    url: "https://shadowwatch.xyz",
   },
   {
     id: "multiwallet",
@@ -67,6 +73,36 @@ export const apps: AppEntry[] = [
     status: "EXPERIMENT",
     statusVerified: false,
     summary: "NFT media viewing and playback experiments.",
+    url: "https://xrplnftplayer.xyz",
+  },
+  {
+    id: "escrow",
+    name: "XRPMAN Precision Escrow Terminal",
+    category: "Wallet",
+    status: "ACTIVE BUILD",
+    statusVerified: false,
+    summary:
+      "Self-custody XRPL token time-lock escrow terminal, signed with Xaman. No custody by XRPMan.",
+    url: "https://xrpmanescrow.xyz",
+  },
+  {
+    id: "comics",
+    name: "RedCandleKiller Comics",
+    category: "Media",
+    status: "ACTIVE BUILD",
+    statusVerified: false,
+    summary: "First-party comics site — the XRPMan character universe.",
+    url: "https://redcandlekillercomics.xyz",
+  },
+  {
+    id: "corndex",
+    name: "corndex.xyz",
+    category: "CornMan",
+    status: "ACTIVE BUILD",
+    statusVerified: false,
+    summary:
+      "CornMan's $CORN Token Terminal on the XRP Ledger. A separate token by the same builder — not $XRPMAN, and not a way to buy $XRPMAN.",
+    url: "https://corndex.xyz",
   },
 ];
 
@@ -78,4 +114,5 @@ export const appsCategoryOrder: AppCategory[] = [
   "Wallet",
   "Intelligence",
   "Media",
+  "CornMan",
 ];
