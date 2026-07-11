@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Section";
 export const metadata: Metadata = {
   title: "Buy",
   description:
-    "Where to buy and trade $XRPMAN — first-party XRPL terminals dexrpl.xyz and xrpldex.xyz, with verified third-party routes to follow.",
+    "Where to buy and trade $XRPMAN — first-party XRPL terminals dexrpl.xyz and xrpldex.xyz, plus verified third-party routes.",
 };
 
 export default function BuyPage() {

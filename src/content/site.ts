@@ -8,7 +8,6 @@ export const APP_VERSION = "0.2.0-phase-1" as const;
 export const site = {
   name: "XRPMan",
   creator: "RedCandleKiller",
-  domainPlaceholder: "Official domain — pending owner confirmation",
   tagline: "Built on the ledger. Forged at night.",
   description:
     "The official home of XRPMan by RedCandleKiller — verified token identity, builder story, ecosystem, apps, media, and transparency on the XRP Ledger.",

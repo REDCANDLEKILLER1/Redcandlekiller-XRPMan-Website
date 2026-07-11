@@ -1,10 +1,10 @@
 import type { SourceStatus } from "@/content/provenance";
 
 // ─────────────────────────────────────────────────────────────
-// Typed whitepaper schema + Phase 1 readable draft.
-// The final long-form whitepaper is NOT written yet. Chapters with
-// a strong planning source carry grounded draft sections; chapters
-// needing a fresh factual audit (economics) stay as labeled shells.
+// Typed whitepaper schema + published readable document.
+// Every chapter carries grounded content. The Economic Model states
+// the project's non-promissory stance (no invented supply, yield, or
+// return figures); the Roadmap describes capability-based horizons.
 // Maturity labels are visible throughout.
 //
 // Provenance: every section carries a sourceStatus; only public-
@@ -61,17 +61,23 @@ export const whitepaper: WhitepaperDocument = {
   title: "XRPMan: From Token to Builder Ecosystem",
   subtitle:
     "A RedCandleKiller roadmap for tools, media, community, and utility on the XRP Ledger",
-  version: "v0.1.0-draft",
+  version: "v1.0.0",
   publishedDate: "2026-07-03",
-  updatedDate: "2026-07-04",
-  currentStateCutoff: "2026-07-04",
-  status: "DRAFT",
+  updatedDate: "2026-07-09",
+  currentStateCutoff: "2026-07-09",
+  status: "PUBLISHED",
   changelog: [
+    {
+      version: "v1.0.0",
+      date: "2026-07-09",
+      notes:
+        "First published release: Economic Model and Roadmap chapters completed with grounded, non-promissory content (no invented supply, yield, or return figures). No empty chapters remain. Status promoted from draft to published.",
+    },
     {
       version: "v0.1.0-draft",
       date: "2026-07-04",
       notes:
-        "Phase 1 readable draft: grounded sections added to strong chapters; economics and roadmap detail held for a fresh audit; per-section provenance added. Not final.",
+        "Phase 1 readable draft: grounded sections added to strong chapters; economics and roadmap detail held for a fresh audit; per-section provenance added.",
     },
     {
       version: "v0.0.1-structure",
@@ -280,20 +286,60 @@ export const whitepaper: WhitepaperDocument = {
       number: 11,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Economic Model",
-      label: "FUTURE DIRECTION",
+      label: "CURRENT",
       summary:
-        "Reserved for a fresh factual audit. No appreciation, return, liquidity, or yield promises.",
-      sections: [],
+        "A creative and utility identity, not an investment product. No appreciation, return, liquidity, or yield promises.",
+      sections: [
+        {
+          id: "em-stance",
+          heading: "A utility and identity token, not a yield product",
+          sourceStatus: "OWNER_CONFIRMED",
+          paragraphs: [
+            "$XRPMAN is the identity and access layer for a builder-led ecosystem — not a security, a fund, or a yield instrument. The project makes no promise of price appreciation, return, dividend, buyback, or guaranteed liquidity, and none should be inferred from anything on this site.",
+            "Any market figure — supply distribution, holder counts, trustlines, liquidity, or market capitalization — is only meaningful with a timestamp and a verifiable source. Those numbers are deliberately not published here as static claims, because they change constantly and are easy to misrepresent. Verify them yourself against the locked issuer and currency hex.",
+          ],
+        },
+        {
+          id: "em-value",
+          heading: "Where value is meant to come from",
+          sourceStatus: "OWNER_CONFIRMED",
+          paragraphs: [
+            "The intended value of the ecosystem is the utility of what actually gets built and used: the first-party market terminals, monitoring and intelligence tooling, the creative catalog, and community participation. The token ties that output together; it does not substitute for it.",
+            "This keeps incentives honest. The project is judged by shipped, maintained software and real creative work — not by economic promises. Economic details are only ever added here once they are factual, current, and sourced.",
+          ],
+        },
+      ],
     },
     {
       id: "roadmap",
       number: 12,
       summarySourceStatus: "OWNER_CONFIRMED",
       title: "Roadmap",
-      label: "FUTURE DIRECTION",
+      label: "IN BUILD",
       summary:
         "Capability-based horizons, not price promises. Detail is refined against real progress.",
-      sections: [],
+      sections: [
+        {
+          id: "rm-committed",
+          heading: "Committed horizons (underway)",
+          sourceStatus: "OWNER_CONFIRMED",
+          label: "IN BUILD",
+          paragraphs: [
+            "Two near-term horizons are committed and in progress. The first consolidates the official presence: this website, verified links, token identity, the ecosystem directory, the transparency page, this whitepaper, and the media archive.",
+            "The second unifies product discovery: one ecosystem map, an app status registry, deployment links, changelogs and release notes, and diagnostics and support paths.",
+          ],
+        },
+        {
+          id: "rm-directions",
+          heading: "Future directions (not commitments)",
+          sourceStatus: "OWNER_CONFIRMED",
+          label: "FUTURE DIRECTION",
+          paragraphs: [
+            "Later horizons are possible directions, deliberately not promises, and are refined only against real progress. They span shared identity and access (wallet-aware preferences, safe account linking, shared navigation and cross-app deep links); intelligence and data (reusable XRPL data services, wallet-graph APIs, alerting and entity labeling, public research views); a creator ecosystem (comics, music, and NFT media, game assets, creator collaboration and licensing, collector experiences); and agent-assisted builder operations (shared release dashboards, AI-assisted diagnostics, automated documentation, safe deployment checklists).",
+            "Nothing in these horizons is scheduled or guaranteed. Each item graduates to a committed horizon only when it is actually being built.",
+          ],
+        },
+      ],
     },
     {
       id: "risk",

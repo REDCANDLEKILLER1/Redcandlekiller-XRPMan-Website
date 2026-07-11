@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Community",
   description:
-    "The XRPMan community — X, Telegram, shows and spaces, and collaborators. Official links published after verification.",
+    "The XRPMan community — official X and Telegram channels, plus collaborators and creators across the ecosystem.",
 };
 
 export default function CommunityPage() {

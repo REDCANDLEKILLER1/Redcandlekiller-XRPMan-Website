@@ -13,7 +13,7 @@ export default function LegalPage() {
     <Section
       eyebrow="Legal"
       title="Legal"
-      lead="Final legal copy is drafted in a later phase. The structural placeholders below state the baseline position."
+      lead="The baseline legal position for this website: informational only, not financial advice, and clearly separated from third-party platforms."
     >
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
@@ -28,15 +28,16 @@ export default function LegalPage() {
           <h2 className="text-base font-bold text-xr-text">Privacy</h2>
           <p className="mt-2 text-sm text-xr-mist">
             The site keeps diagnostics logs locally in your browser only. No
-            error data is transmitted to a server. Full privacy policy to
-            follow.
+            error data is transmitted to a server, and the site does not sell
+            or share personal information.
           </p>
         </Card>
         <Card>
           <h2 className="text-base font-bold text-xr-text">Terms</h2>
           <p className="mt-2 text-sm text-xr-mist">
             Use of this website does not create any relationship, obligation,
-            or entitlement. Full terms to follow.
+            or entitlement. The site is provided as-is, without warranties of
+            any kind.
           </p>
         </Card>
         <Card>
