@@ -75,8 +75,9 @@ export default function TransparencyPage() {
           ))}
         </div>
         <p className="mt-4 text-xs text-xr-dim">
-          Official community links (X, Telegram) are pending owner confirmation
-          and will be published on the community page once verified.
+          The official community links (X and Telegram) are published on the
+          community page. Always confirm you are in an official channel before
+          trusting a link or a DM.
         </p>
       </Section>
 

@@ -84,13 +84,13 @@ export function SettingsClient() {
         </dl>
       </Card>
 
-      {/* Preferences — Phase 0 placeholder */}
+      {/* Accessibility */}
       <Card>
-        <h2 className="text-base font-bold text-xr-text">Preferences</h2>
+        <h2 className="text-base font-bold text-xr-text">Accessibility</h2>
         <p className="mt-2 text-sm text-xr-mist">
-          Theme, motion, and sound preferences arrive in a later phase. The
-          site already honors your operating system&apos;s reduced-motion
-          setting.
+          This site automatically honors your operating system&apos;s
+          reduced-motion setting, and stores no account or tracking
+          preferences.
         </p>
       </Card>
 

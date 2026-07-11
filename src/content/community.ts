@@ -29,12 +29,6 @@ export const communityChannels: CommunityChannel[] = [
     summary: "Join the official XRPMan Telegram community.",
     url: "https://t.me/+z3Z18EnHe2pjYTIx",
   },
-  {
-    id: "shows",
-    name: "Shows & Spaces",
-    summary: "Recurring community shows, spaces, and live sessions.",
-    url: null,
-  },
 ];
 
 // ─────────────────────────────────────────────────────────────
