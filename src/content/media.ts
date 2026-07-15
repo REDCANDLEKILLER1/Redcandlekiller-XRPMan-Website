@@ -236,4 +236,11 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/3-legends-spiffy.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "dip-a-toe",
+    title: "DipAToe",
+    artist: "RedCandleKiller",
+    src: "/assets/audio/dip-a-toe.m4a",
+    type: "audio/mp4",
+  },
 ];
