@@ -243,4 +243,12 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/dip-a-toe.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "heroes-of-the-ledger",
+    title: "Heroes of the Ledger",
+    artist: "RedCandleKiller",
+    features: "Mr. Zamn",
+    src: "/assets/audio/heroes-of-the-ledger.m4a",
+    type: "audio/mp4",
+  },
 ];
