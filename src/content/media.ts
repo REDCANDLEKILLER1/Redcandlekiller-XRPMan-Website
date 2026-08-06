@@ -251,4 +251,11 @@ export const musicTracks: MusicTrack[] = [
     src: "/assets/audio/heroes-of-the-ledger.m4a",
     type: "audio/mp4",
   },
+  {
+    id: "crown-of-our-flame",
+    title: "Crown of Our Flame",
+    artist: "RedCandleKiller",
+    src: "/assets/audio/crown-of-our-flame.m4a",
+    type: "audio/mp4",
+  },
 ];
