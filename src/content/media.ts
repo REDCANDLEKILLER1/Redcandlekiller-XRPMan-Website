@@ -118,7 +118,7 @@ export const nftCollections: NftCollection[] = [
     url: "https://xrp.cafe/collection/xrpman-and-mr-zamn-presentxrpl-after-dark",
     marketplace: "xrp.cafe",
     description:
-      "A collaboration music NFT by RedCandleKiller featuring Mr. Zamn.",
+      "A collaboration music NFT by RedCandleKiller featuring Mr. Zamn & Keda.",
     official: true,
   },
 ];
@@ -202,7 +202,7 @@ export const musicTracks: MusicTrack[] = [
     id: "xrpl-after-dark",
     title: "XRPL After Dark",
     artist: "RedCandleKiller",
-    features: "Mr. Zamn",
+    features: "Mr. Zamn & Keda",
     src: "/assets/audio/xrpl-after-dark.m4a",
     type: "audio/mp4",
   },
